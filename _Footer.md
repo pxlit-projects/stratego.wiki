@@ -1,1 +1,1 @@
-[Terug naar de wiki startpagina](https://github.com/pxlit-projects/battleship/wiki)
+Project 1TIN - Stratego - [Terug naar de wiki startpagina](https://github.com/pxlit-projects/battleship/wiki)
