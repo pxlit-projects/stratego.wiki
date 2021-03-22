@@ -97,6 +97,8 @@ Precieze info kan je vinden in de [studiegids](https://ibamaflexweb.pxl.be/BMFUI
 
 ## <a name="opvolging"></a>Opvolging
 
+We maken per team een MS Team aan waarin jullie kunnen communiceren met elkaar en de vaklectoren. Feedback- en evaluatiemomenten vinden plaats in deze teams. Jullie zorgen dat jullie beschikbaar zijn in MS Teams gedurende elke sessie van het project. (de hele duur!)
+
 Er zullen enkele tussentijdse deadlines plaatsvinden, om jullie vooruitgang beter in te kunnen schatten. 
 Jullie kunnen hier telkens al een punt mee verdienen dat in het eindresultaat meegeteld zal worden.
 
