@@ -1,21 +1,21 @@
-# Zeeslag
-In dit project maken jullie een versie van het bekende bordspel **Zeeslag**. In dit spel is het de bedoeling om alle schepen van je tegenstander tot zinken te brengen, voordat je tegenstander dat bij jou doet.
+# Stratego
+In dit project maken jullie een versie van het bekende bordspel **Stratego**. In dit spel is het de bedoeling om jouw team strategisch op te stellen en daarna de vlag van je tegenstander te bemachtigen.
 
-De regels van het spel kan je o.a. op [Wikipedia](https://nl.wikipedia.org/wiki/Zeeslag_(spel)) vinden.
+De regels van het spel kan je o.a. op [Wikipedia](https://nl.wikipedia.org/wiki/Stratego) vinden.
 
-In eerste instantie maken jullie in team een versie waarbij je tegen een computerspeler kan spelen.
-Als eventuele extra kunnen jullie er in een latere fase voor zorgen dat het spel ook tegen een andere menselijke speler gespeeld kan worden.
+In eerste instantie maken jullie met het team een versie waarmee je tegen een andere menselijke speler kan spelen.
+Als eventuele extra kunnen jullie er in een latere fase voor zorgen dat het spel ook tegen een computerspeler gespeeld kan worden. Dit is een extra.
 
-Om dit geheel te realiseren, moeten er twee grote componenten ontwikkeld worden: de **frontend** en de **backend**
+Om het geheel te realiseren, moeten er twee grote componenten ontwikkeld worden: de **backend** en de **frontend**
 
 ## Backend
 
-De backend moet ervoor zorgen dat alle nodige data beschikbaar is voor de frontend. Enkele zaken waarvoor de backend zorgt: gebruikers registreren, gebruikers bijhouden in de database, checken van login gegevens, actieve spelletjes bijhouden, het communiceren van acties tijdens deze spelletjes, ...
+De backend moet ervoor zorgen dat alle nodige data beschikbaar is voor de frontend. Enkele zaken waarvoor de backend zorgt: gebruikers registreren, gebruikers bijhouden in de database, checken van login gegevens, matchmaking, actieve spelletjes bijhouden, het communiceren van acties tijdens deze spelletjes, ...
 
-Jullie moeten deze component in .NET ontwikkelen. We hebben al een groot stuk van de backend voor jullie voorzien, waarbij jullie het vervolg zelf moeten uitwerken. In deze git repository (zie 'Source') vinden jullie een skelet waarin jullie _**enkele gaten**_ moeten opvullen. 
-In deze Wiki geven wat [uitleg over de werking die we verwachten van de backend](Backend). Je vindt alle guides op de [Home pagina](Home).
+Jullie moeten deze component in .NET ontwikkelen. We hebben al een groot stuk van de backend voor jullie voorzien, waarbij jullie het vervolg zelf moeten uitwerken. In deze git repository (zie 'Backend/Source') vinden jullie een skelet waarin jullie _**enkele gaten**_ moeten opvullen. 
+In deze Wiki geven we wat [uitleg over de werking die we verwachten van de backend](Backend).
 
-De backend zal in eerste instantie lokaal gehost worden. Als extra kunnen jullie er eventueel voor zorgen dat de applicatie ook online gespeeld kan worden.
+De backend zal in eerste instantie lokaal gehost worden. Spelers zullen in dat geval enkel tegen elkaar kunnen spelen als ze op dezelfde laptop elk een eigen browser-tab openen en gebruiken. Als extra kunnen jullie er eventueel voor zorgen dat de applicatie ook echt online gespeeld kan worden.
 
 ## Frontend
 
@@ -28,14 +28,17 @@ Op de pagina over de [frontend](Frontend) kan je nog wat extra tips vinden.
 
 ## Het spel
 
-Een speler kan een account maken en hiermee inloggen. Eens ingelogd, kan de speler een spel starten wanneer hij daar klaar voor is. Voorzie dus een scherm waarop de speler terecht komt na inloggen. Vanop deze pagina kan het spel gestart worden, al dan niet met een aantal opties i.v.m. de regels die toegepast zullen worden tijdens het spel.
+Een speler kan een account maken en hiermee inloggen. Eens ingelogd, kan de speler een andere speler uitdagen of een _Quick Play_ starten, waarmee hij gematcht wordt met de eerst mogelijk andere speler. Voorzie dus een scherm waarop de speler terecht komt na inloggen. Vanop deze pagina kan het spel gestart worden op één van deze manieren, al dan niet met een aantal opties i.v.m. de regels die toegepast zullen worden tijdens het spel.
 
-Bij de start van een spel moet de speler eerst al zijn schepen plaatsen. Hierbij moeten bepaalde regels gerespecteerd worden, afhankelijk van welke regels en opties er gekozen zijn. Het is de backend die deze checks zal moeten uitvoeren.
-Slechts wanneer alle schepen op een correcte manier geplaatst zijn, kan het spel effectief van start gaan. In het spel komen de speler en de computerspeler (backend) om de beurt aan zet en schieten ze een torpedo af op een bepaald vakje in de grid. De basisimplementatie van de computerspeler is een 'domme' implementatie: deze schiet op een willekeurig leeg vakje, zonder voorkennis van de eerder geraakt boten. Een slimmere tegenstander implementeren levert [extra](#extras) punten op.
+Bij de start van een spel moet de speler eerst al de pionnen van zijn leger plaatsen. Alle beschikbare speelstukken moeten in het startgebied van de speler gezet worden. De backend doet de nodige checks, maar de frontend kan ook zeker al wat foutieve acties voorkomen. Denk na over een duidelijke, snelle manier om deze _setup_ te kunnen realiseren.
 
-Wanneer alle vakjes waarin een boot staat, geraakt zijn, zinkt de betreffende boot. Het spel duurt tot een speler alle schepen van de andere speler heeft kunnen laten zinken.
+Wanneer een speler tevreden is van zijn opstelling, geeft deze aan (aan de backend) dat hij of zij klaar is om het spel te starten. Wanneer beide spelers dit gedaan hebben, gaat het spel ook effectief van start. De spelers komen om de beurt aan zet en mogen dan een beweging doen met één speelstuk. Alle stukken bewegen op dezelfde manier: 1 vakje vooruit naar boven, onder, links of rechts. Enkel de Verkenner mag een onbeperkt aantal stappen vooruit gaan. Neem de regels eens door om zeker alles juist te implementeren. Denk er aan dat alle bewegingen op geldigheid gecheckt worden door de backend. In frontend is dit dus niet absoluut noodzakelijk.
 
-Na afloop van het spel wordt de speler terug gebracht naar het hoofdscherm met de mogelijkheid om een nieuw spel te starten.
+Wanneer een speelstuk naast het speelstuk van de tegenstander staat, kan dit _geslagen_ worden. Er wordt dan gekeken welk stuk de hoogte rang heeft (eigenschap _strength_ in de backend). Dit stuk wint het gevecht, het verliezende stuk verdwijnt van het bord. Bommen en vlaggen kunnen niet bewogen worden, bommen winnen tegen alle spelstukken, behalve de _mineur_. De maarschalk is het sterkste bewegende stuk, maar verliest wel van de spion - het zwakste stuk van het leger - in een rechtstreeks gevecht. Opnieuw, denk er aan dat al deze checks in de backend geïmplementeerd worden.
+
+Wanneer een speler de vlag van de tegenstander slaat, stopt het spel onmiddellijk en heeft deze speler het spel gewonnen.
+
+Na afloop van het spel wordt de speler terug gebracht naar het hoofdscherm met de mogelijkheid om een nieuw spel te starten. Eventueel kan er eerst nog een overzicht van het afgelopen spel getoond worden.
 
 ## <a name="minimalevereisten"></a>Minimale vereisten
 
@@ -43,13 +46,14 @@ We geven een overzicht van de minimale vereisten voor dit project. Als deze mini
 
 * Registratie van nieuwe gebruiker
 * Inloggen met bestaande gebruiker
-* Starten van nieuw spel
-* Plaatsen van schepen voor menselijke speler
-* Automatisch schepen plaatsen voor computer speler
-* Start spel na plaatsen van alle schepen
-* Schoten lossen en resultaat tonen voor menselijke speler
-* Automatisch schoten lossen voor computer spelen ('domme' strategie)
+* Starten van nieuw spel met quickplay
+* Plaatsen van leger voor menselijke speler
+* 'Ready' na plaatsen van alle speelstukken
+* Spel start wanneer beide spelers 'Ready' zijn
+* Verplaatsen van speelstukken (om de beurt)
+* Slaan van stukken met juiste uitkomst
 * Einde van het spel: winnaar tonen
+**** TODO check***
 
 **Een meer gedetailleerde omschrijving voor elke requirement vind je in de [user stories](User-stories).**
 
@@ -61,23 +65,13 @@ Wanneer de minimale vereisten van hierboven voldaan zijn, kunnen er extra's naar
 
 We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de docenten - een eigen idee als extra te implementeren. De voorgestelde extra's worden in meer detail beschreven op de pagina met **[user stories](User-stories#extraUserStories)**.
 
-* Slimme computer strategie (na een hit, het schip snel zinken; niet schieten op vakjes waar geen boot meer op zou passen): 3 punten
-* Alternatieve spelopties: (zie ook de [Battleship Wikipedia pagina](https://en.wikipedia.org/wiki/Battleship_(game)#Variations))
-  * Meerdere schoten per beurt (3 varianten: 5 schoten, #schoten = #schepen, #schoten = grootte van grootste niet-beschadigd schip): 2 punten
-  * Niet moeten melden van een gezonken schip: 1 punt
-  * Verplaatsten van schepen tijdens een spel: 3 punten
-  * Vervormde schepen toestaan: 3 punten
-* Multiplayer (2 mensen tegen elkaar): 4 punten
-* Multiplayer (met een groep tegen een AI): 6 punten
-* De applicatie hosten op een server: 1 punt
-* De applicatie inkapselen in een docker container: 2 punten
-* Eigen ideeën: te bespreken met lectoren
+**** TODO***
 
 Overleg telkens even met een vaklector voor je extra, alternatieve spelregels implementeert, zodat het duidelijk is wat de bedoeling is en jullie de juiste aanpassingen doen.
 
 ### Wat met kleinere of grotere teams?
 Als het team niet uit 4 personen bestaat dan is de puntenverdeling als volgt:
-* 2 leden: de minimale vereisten leveren 20 punten op.
+* 2 leden: de minimale vereisten leveren 20 punten op. Er moeten geen extra's geïmplementeerd worden.
 * 3 leden: de minimale vereisten leveren 17 punten op. De 3 overige punten kunnen met extra's verdiend worden.
 * 5 leden: de minimale vereisten leveren 11 punten op. De 9 overige punten kunnen met extra's verdiend worden.
 
@@ -90,6 +84,7 @@ Voorzie ook een communicatietool waarmee jullie makkelijk met elkaar kunnen comm
 Om jullie een duidelijk overzicht te geven van de verschillende componenten die geïmplementeerd moeten worden, hebben we al een lijst met [user stories](User stories) voorzien. Neem zeker eens een kijkje, het hele project wordt opgedeeld in een aantal subtaken, om het geheel **overzichtelijk** en **opdeelbaar** te maken.
 
 We raden zeker aan om af en toe aan pair programming te doen, waarbij één student code schrijft en de andere mee volgt om zo mee te denken en onmiddellijk fouten op te sporen. Dit is een vaak gebruikte techniek die zeker nuttig kan zijn.
+Probeer te voorkomen dat het hele team op één scherm bezig is. Dit vertraagt het project omdat er maar één persoon actief bezig is. Het is beter om jullie op te delen in twee paren (bv. front- en backend) en zo aan pair programming te doen. 
 
 ## Verplichte aanwezigheid
 
@@ -103,13 +98,13 @@ Precieze info kan je vinden in de [studiegids](https://ibamaflexweb.pxl.be/BMFUI
 ## <a name="opvolging"></a>Opvolging
 
 Er zullen enkele tussentijdse deadlines plaatsvinden, om jullie vooruitgang beter in te kunnen schatten. 
-Jullie kunnen hier telkens al een punt mee verdienen die in het eindresultaat meegeteld zal worden.
+Jullie kunnen hier telkens al een punt mee verdienen dat in het eindresultaat meegeteld zal worden.
 
 **Deadline 1 - Week 3:** Registratie en login moet werken. (1 punt)
 
-**Deadline 2 - Week 4:** Grid configureren (plaatsen van schepen). (1 punt)
+**Deadline 2 - Week 4:** Spel setup (plaatsen van leger). (1 punt)
 
-**Deadline 3 - Week 5:** Shot lossen + feedback tonen in het spel. (1 punt)
+**Deadline 3 - Week 5:** Stuk bewegen en slaan (zichtbaar in spel) (1 punt)
 
 **Finale versie - Week 7:** Eindpresentatie. Resultaat afgewerkte applicatie/game.
 
