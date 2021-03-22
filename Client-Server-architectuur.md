@@ -59,9 +59,9 @@ Wanneer je eenmaal een bearer token hebt bekomen, kan je de andere REST endpoint
 
 ![create_game_call](images/architectuur/create_game_call.JPG)
 
+<a name='fetch'></a>
 # JavaScript: fetch
 
-<a href='fetch'></a>
 Als je gebruikmaakt van fetch om in javascript de REST endpoints aan te spreken kan je het bearer token opslaan in sessionStorage. Hieronder zie je de aanmaak van een fetch-commando met Bearer token. 
 
 ```javascript
