@@ -2,29 +2,29 @@
 
 In de solution vind je 9 projecten:
 
-* Battleship.Api -> Dit project is de eigenlijke webapplicatie. 
+* Stratego.Api -> Dit project is de eigenlijke webapplicatie. 
 In de _Controller_ folder vind je enkele classes die methoden bevatten die uitgevoerd worden als er een http request binnenkomt op een bepaalde url. 
 Om de minimale vereisten te implementeren is het niet nodig om hier 1 letter code te wijzigen. 
 Het gaat wel handig zijn om hier breakpoints te plaatsen om je applicatie te debuggen.
-* Battleship.Api.Tests -> Bevat automatische testen voor de Controller classes in het Battleship.Api project. 
+* Stratego.Api.Tests -> Bevat automatische testen voor de Controller classes in het Stratego.Api project. 
 Deze testen zijn initieel allemaal groen. Aan jullie om dit zo te houden!
-* Battleship.Business -> Bevat enkele service classes die gebruikt worden door de Controller classes in het Battleship.Api project. 
+* Stratego.AppLogic-> Bevat enkele service classes die gebruikt worden door de Controller classes in het Stratego.Api project. 
 Hierin zal je enkele gaten moeten invullen.
-* Battleship.Business.tests -> Bevat automatische testen voor de classes in het Battleship.Business project. 
+* Stratego.AppLogic.tests -> Bevat automatische testen voor de classes in het Stratego.Business project. 
 Gebruik (naast de documentatie) deze testen om te achterhalen hoe je deze classes het best implementeert.
-* Battleship.Data -> Bevat logica die toelaat om data op te slaan in een database of in geheugen. 
+* Stratego.Infrastructure-> Bevat logica die toelaat om data op te slaan in een database of in geheugen. 
 Voor deze applicatie worden gebruikers (spelers) opgeslagen in een database. 
 Hiervoor moet je geen code schrijven. 
 Ook is er een Repository class waarmee de lopende games in geheugen bijgehouden worden. 
 Je hoeft geen code te wijzigen in deze class, maar het is niet slecht om de interne werking van _InMemoryGameRepository_ eens te bestuderen.
-* Battleship.Data.tests -> Bevat automatische testen voor de classes in het Battleship.Data project. 
+* Stratego.Infrastructure.tests -> Bevat automatische testen voor de classes in het Stratego.Infrastructure project. 
 Jij moet enkel ervoor zorgen dat deze testen groen blijven.
-* Battleship.Domain -> Bevat de domain classes. Deze classes proberen de logica van een zeeslag-spel te capteren. Hier zitten de grootste gaten die je zal moeten opvullen.
-* Battleship.Domain.Tests -> Bevat automatische testen voor de classes in het Battleship.Domain project. 
+* Stratego.Domain -> Bevat de domain classes. Deze classes proberen de logica van een zeeslag-spel te capteren. Hier zitten de grootste gaten die je zal moeten opvullen.
+* Stratego.Domain.Tests -> Bevat automatische testen voor de classes in het Stratego.Domain project. 
 Gebruik (naast de documentatie) deze testen om te achterhalen hoe je deze classes het best implementeert.
-* Battleship.TestTools -> Bevat enkele classes die gebruikt worden door de testprojecten. Dit project mag je volledig negeren.
+* Stratego.TestTools -> Bevat enkele classes die gebruikt worden door de testprojecten. Dit project mag je volledig negeren.
 
-## Battleship.Api (Endpoints)
+## Stratego.Api (Endpoints)
 
 Als je de applicatie start, dan word je automatisch geleid naar https://localhost:5001/swagger/index.html. 
 
