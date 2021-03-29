@@ -89,9 +89,9 @@ De concrete instantie zal van het type _Stratego.Domain.GameFactory_ zijn.
 Hiermee kan een nieuw spel opgeslagen worden in het geheugen en terug opgehaald worden. 
 De concrete instantie zal van het type _Stratego.Infrastructure.Storage.InMemoryGameRepository_ zijn.
 * een instantie van een class die _IBoardDtoFactory_ implementeert. 
-Hiermee kan je de informatie over het _Game_ (_GameInfo_) in de ogen van een _Player_ construeren. 
-Een player mag niet alle informatie van een _Game_ te zien krijgen (bijvoorbeeld de posities van de schepen van de tegenstander). 
-Daarom wordt een _Game_ eerst omgezet naar een _GameInfo_ object vooraleer we het over het netwerk naar de speler sturen.
+Hiermee kan je de informatie over het _Board_ (_Speelbord_)  construeren. 
+* een instantie van een class die IPlayerGameDtoFactory implementeert. Hiermee kan je informatie construeren van het spel gezien door de ogen van een speler. Een player mag niet alle informatie van een _Game_ te zien krijgen (bijvoorbeeld de posities van de speelstukken van de tegenstander). 
+Daarom wordt een _Game_ eerst omgezet naar een _PlayerGameDto_ object vooraleer we het over het netwerk naar de speler sturen.
 
 De gegeven code zorgt er al voor dat de juiste instanties van de juiste classes doorgegeven worden aan de constructor. 
 Jij moet deze instanties nu nog correct gebruiken. Laat je leiden door de automatische testen...
