@@ -44,7 +44,6 @@ Hieronder vind je een overzicht van de methodes die worden uitgevoerd:
 | GET https://localhost:5001/api/game/{id}                | GetPlayerGame             | GameController           | Informatie van je spel                                                                                        |
 | GET https://localhost:5001/api/game/{id}/board          | GetBoard                  | GameController           | Informatie ophalen van het spelbord                                                                                   |
 | POST https://localhost:5001/api/game/{id}/position-piece | PositionPiece            | GameController           | Een speelstuk positioneren in setup fase van het spel                                                            |
-|
 | POST https://localhost:5001/api/game/{id}/ready        | SetPlayerReady               | GameController          | Markeert speler als 'ready'. Moet gebeuren nadat elke speler alle speelstukken heeft geplaatst zodat spel kan starten.       |
 |
 | POST https://localhost:5001/api/game/{id}/move-piece    | MovePiece                  | GameController          | Verplaatst speelstuk wanneer spel gestart is.                                                                          |
