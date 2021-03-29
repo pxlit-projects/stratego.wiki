@@ -65,28 +65,31 @@ De http header ziet er als volgt uit:
 Authorization: Bearer {theToken}
 ````
 
-## Battleship.Business
+## Stratego.AppLogic
 
 ### GameService
 
 In de _Services_ folder vind je de class _GameService_. Dit is de class die door de controller classes in het Api project gebruikt wordt om bewerkingen rond een spel (Game) te doen. 
 De class coordineert de logica rond:
 * het aanmaken van een Game en deze opslaan in het geheugen
-* het starten van een Game
-* het ophalen van de toestand van een _Game_ gezien door de ogen van een _Player_
-* het positioneren van schepen
-* het schieten naar de tegenstander
+* het ophalen van het spelbord van een _Game_ gezien 
+* het ophalen van het spel, gezien door de ogen van de speler
+* het positioneren van een speelstuk
+* een speler als 'ready' markeren
+* een speler een speelstuk laten verplaatsen
+* de laatste move ophalen
 
-De _GameService_ class coördineert. Dat wil zeggen dat hij veel verantwoordelijkheid doorschuift naar andere classes (in het Battleship.Data project en Battleship.Domain project).
-De _GameService_ doet alles met 3 instanties van objecten die worden doorgegeven via de constructor:
+
+De _GameService_ class coördineert. Dat wil zeggen dat hij veel verantwoordelijkheid doorschuift naar andere classes (in het Stratego.Infrastructure project en Stratego.Domain project).
+De _GameService_ doet alles met 5 instanties van objecten die worden doorgegeven via de constructor:
 * een instantie van een class die _IGameFactory_ implementeert. 
 Hiermee kan een _Game_ kan aangemaakt worden. 
-De concrete instantie zal van het type _Battleship.Domain.GameDomain.GameFactory_ zijn.
+De concrete instantie zal van het type _Stratego.Domain.GameFactory_ zijn.
 * een instantie van een class die _IGameRepository_ implementeert. 
-Hiermee kan een nieuw spel opgeslagen worden in het geheugen en terug opgehaalt worden. 
-De concrete instantie zal van het type _Battleship.Data.Repositories.InMemoryGameRepository_ zijn.
-* een instantie van een class die _IGameInfoFactory_ implementeert. 
-Hiermee kan je de informatie over een _Game_ (_GameInfo_) in de ogen van een _Player_ construeren. 
+Hiermee kan een nieuw spel opgeslagen worden in het geheugen en terug opgehaald worden. 
+De concrete instantie zal van het type _Stratego.Infrastructure.Storage.InMemoryGameRepository_ zijn.
+* een instantie van een class die _IBoardDtoFactory_ implementeert. 
+Hiermee kan je de informatie over het _Game_ (_GameInfo_) in de ogen van een _Player_ construeren. 
 Een player mag niet alle informatie van een _Game_ te zien krijgen (bijvoorbeeld de posities van de schepen van de tegenstander). 
 Daarom wordt een _Game_ eerst omgezet naar een _GameInfo_ object vooraleer we het over het netwerk naar de speler sturen.
 
