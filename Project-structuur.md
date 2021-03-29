@@ -92,21 +92,27 @@ De concrete instantie zal van het type _Stratego.Infrastructure.Storage.InMemory
 Hiermee kan je de informatie over het _Board_ (_Speelbord_)  construeren. 
 * een instantie van een class die IPlayerGameDtoFactory implementeert. Hiermee kan je informatie construeren van het spel gezien door de ogen van een speler. Een player mag niet alle informatie van een _Game_ te zien krijgen (bijvoorbeeld de posities van de speelstukken van de tegenstander). 
 Daarom wordt een _Game_ eerst omgezet naar een _PlayerGameDto_ object vooraleer we het over het netwerk naar de speler sturen.
+* een instantie van een class die IUserRepository implementeert. Deze wordt enkel gebruikt indien je rankings implementeert.
 
 De gegeven code zorgt er al voor dat de juiste instanties van de juiste classes doorgegeven worden aan de constructor. 
 Jij moet deze instanties nu nog correct gebruiken. Laat je leiden door de automatische testen...
 
 ### Factories
 
-In de _Models_ folder vind je de _GameInfo_ class die gegevens over een _Game_ bevat door de bril van een _Player_.
-_GameInfo_ bevat de volgende informatie:
+In de _Dto_ folder vind je de _PlayerGameDto_ class die gegevens over een _Game_ bevat door de bril van een _Player_.
+_PlayerGameDto_ bevat de volgende informatie:
 * Id: unieke identifier (Guid) van de Game. **Zoek zelf eens op wat een Guid betekent en hoe je er mee werkt in C#.**
-* IsReadyToStart: geeft aan of er gestart kan worden met schieten.
-* HasBombsLoaded: geeft aan of de bom(men) van de _Player_ geladen zijn. Indien ja, dan kan hij schieten. Indien nee, dan is de tegenstander aan de beurt. 
-* OwnGrid: informatie over de _Grid_ van de _Player_.
-* OwnShips: informatie over de schepen van de _Player_.
-* OpponentGrid: informatie over de _Grid_ van de tegenstander.
-* SunkenOpponentShips: een lijst van de gezonken schepen van de tegenstander.
+* OwnPlayerIsReady: geeft aan of er gestart kan worden met spelen (als alle speelstukken gepositioneerd zijn en de speler zichzelf gemarkeerd heeft als 'ready').
+* OwnColorIsRed: geeft aan of de speler een rode speler is of niet.
+* OwnLivingPieces: lijst van speelstukken die nog in leven zijn. 
+* OwnFallenPieces: lijst van speelstukken die niet meer in leven zijn.
+* OwnArmyIsDefeated: geeft aan of eigen leger is verslagen of niet (vlag gevangen/ geen speelstukken meer die kunnen verplaatst worden)
+* OpponentIsReady: geeft aan of tegenstander klaar is om te spelen (als alle speelstukken gepositioneerd zijn en de speler zichzelf gemarkeerd heeft als 'ready').
+* OpponentLivingPieceCoordinates: de coördinaten van de speelstukken van de tegenspeler die nog in leven zijn.
+* OpponentFallenPieces: lijst van speelstukken van de tegenspeler die overwonnen zijn.
+* OpponentArmyIsDefeated: geeft aan of het leger van de tegenstander is verslagen of niet (vlag van tegenstander gevangen / tegenspeler heeft geen 
+ sppeelstukken meer die kunnen verplaatst worden).
+* IsStarted: geeft aan of beide spelers zich gemarkeerd hebben als 'ready'
 
 Aan de classes _GameInfo_ en _GridInfo_ hoef je niets meer te doen. In de class _ShipInfo_ moet je de constructor aanvullen.
 Waar je wel nog aan moet werken zijn de bijhorende _Factory_ classes: _GameInfoFactory_, _GridInfoFactory_ en _ShipInfoFactory_. 
