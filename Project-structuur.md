@@ -112,16 +112,18 @@ _PlayerGameDto_ bevat de volgende informatie:
 * OpponentFallenPieces: lijst van speelstukken van de tegenspeler die overwonnen zijn.
 * OpponentArmyIsDefeated: geeft aan of het leger van de tegenstander is verslagen of niet (vlag van tegenstander gevangen / tegenspeler heeft geen 
  sppeelstukken meer die kunnen verplaatst worden).
-* IsStarted: geeft aan of beide spelers zich gemarkeerd hebben als 'ready'
+* IsStarted: geeft aan of beide spelers zich gemarkeerd hebben als 'ready'.
+* IsYourTurn: geeft aan of de speler een speelstuk mag verplaatsen. 
+* IsOver: geeft aan of een van de 2 legers is verslagen.
 
-Aan de classes _GameInfo_ en _GridInfo_ hoef je niets meer te doen. In de class _ShipInfo_ moet je de constructor aanvullen.
-Waar je wel nog aan moet werken zijn de bijhorende _Factory_ classes: _GameInfoFactory_, _GridInfoFactory_ en _ShipInfoFactory_. 
+Aan de classes _PlayerGameDto_ en _BoardDto_ hoef je niets meer te doen. 
+Waar je wel nog aan moet werken zijn de bijhorende _Factory_ classes: _PlayerGameDtoFactory_ en _BoardDtoFactory_. 
 De factory classes bevatten de logica die nodig is om informatie over een _Game_ om te zetten naar informatie die een speler mag zien. 
 Laat je leiden door de automatische testen...
 
-## Battleship.Data
+## Stratego.Infrastructure
 
-In dit project hoef je geen code te wijzigen, maar het is wel aangeraden om de class _InMemoryGameRepository_ in de _Repositories_ folder eens te bestuderen. 
+In dit project hoef je geen code te wijzigen, maar het is wel aangeraden om de class _InMemoryGameRepository_ in de _Storage_ folder eens te bestuderen. 
 In de _InMemoryGameRepository_ kan je zien hoe gedurende de levensduur van de web applicatie de verschillende games in geheugen worden bijgehouden. 
 
 ### Database van gebruikers
@@ -140,39 +142,34 @@ Deze database kan je als volgt vinden:
 
 ![View -> Sql Server Object Explorer](images/sql_connect_localdb.png)
 
-* Bij het starten van de Api wordt er automatisch een database _BattleshipDb_ aangemaakt. Deze zou je moeten terugvinden onder _(localdb)\MSSQLLocalDB -> Databases_.
+* Bij het starten van de Api wordt er automatisch een database _StrategoDb_ aangemaakt. Deze zou je moeten terugvinden onder _(localdb)\MSSQLLocalDB -> Databases_.
 
 Om de **gebruikers te bekijken** die in de databank zitten doe je het volgende:
-* Ga naar _BattleshipDb -> Tables_
+* Ga naar _StrategoDb -> Tables_
 * Klik rechts op _dbo.AspNetUsers_
 * Klik op _View Data_
 
 ![View -> Sql Server Object Explorer](images/sql_view_usertable.png)
 
 Als je met een schone lei terug wil starten dan kan je de **database wissen en opnieuw aanmaken** als volgt:
-* Klik rechts op _BattleshipDb_
+* Klik rechts op _StrategoDb_
 * Klik op _Delete_
 * Vink _Close existing connections_ aan en klik op _Ok_
 * Door de Api nu opnieuw te starten zal er automatisch een nieuwe lege databank aangemaakt worden.
 
 
-## Battleship.Domain
+## Stratego.Domain
 
-De classes in dit project proberen de logica van een zeeslag-spel te capteren. Het gaat hier om een heel aantal klassen. 
+De classes in dit project proberen de logica van een stratego-spel te capteren. Het gaat hier om een heel aantal klassen. 
 Daarom zijn ze ingedeeld in 4 subdomeinen:
-* _GameDomain_: classes die een zeeslag spel helpen modeleren (_Game, GameFactory, GameMode, GameSettings_)
-* _PlayerDomain_: classes die een speler modeleren (_HumanPlayer, ComputerPlayer, RandomShootingStrategy_)
-* _GridDomain_: classes die een 10x10 grid modeleren (_Grid, GridCoordinate, GridSquare, GridSquareStatus_)
-* _FleetDomain_: classes die de vloot van schepen van een speler modeleren (_Fleet, Ship, ShipKind_)
+* _ArmyDomain_: classes die een leger modelleren (class voor het leger + elk van de speelstukken)
+* _BoardDomain_: classes die een spelbord modelleren (_Board, BoardCoordinate, BoardSquare and Move_)
 
 Er zijn ook enkele _hulp_ classes die niet tot een specifiek domein horen:
 * User: een (menselijke) geregistreerde gebruiker. Je hoeft niets te wijzigen in deze code.
-* DataNotFoundException: exceptie die gegooit wordt als er iets niet gevonden kan worden (bijvoorbeeld een _Game_ met een bepaalde id.)
-* Direction: een class waarmee je vanalles kan doen met richtingen (noord, oost, zuid, west). 
-Deze class krijg je volledig cadeau en zal zeker van pas komen (bijvoorbeeld bij het willekeurig plaatsen van de schepen van een computerspeler). 
-Bestudeer deze class dan ook goed zodat je weet wanneer je hem zou kunnen gebruiken. 
+* DataNotFoundException: exceptie die gegooid wordt als er iets niet gevonden kan worden (bijvoorbeeld een _Game_ met een bepaalde id.)
 * Result: een class waarmee je een resultaat kan terug geven die een reden bevat als het is mis gegegaan. Ook deze code krijg je cadeau. 
-* ShotResult: een class die het resultaat bevat van een shot op de _Grid_ van de tegenstander. Ook deze code krijg je cadeau.
+* ExpiringDictionary: Dictionary met een bepaalde levensduur.
 
 ### Waar beginnen in het Domain project?
 
