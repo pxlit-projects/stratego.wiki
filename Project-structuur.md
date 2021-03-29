@@ -37,8 +37,8 @@ Je kan hier voor elke request zien welke parameters (json) er verwacht worden en
 Wat misschien minder duidelijk is, is welke code er uitgevoerd wordt als er een http request aankomt op een eindpoint van de applicatie.
 Hieronder vind je een overzicht van de methodes die worden uitgevoerd:
 
-| Http request                                            | C# methode                | C# class                 | Omschrijving                                                                                                   |
-| --------------------------------------------------------| ------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| Http request                                                           | C# methode                | C# class                 | Omschrijving                                                                                                   |
+| -----------------------------------------------------------------------| ------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | POST https://localhost:5001/api/authentication/register | Register                  | AuthenticationController | Nieuwe gebruiker registreren                                                                                   |
 | POST https://localhost:5001/api/authentication/token    | CreateToken               | AuthenticationController | Een bearer token vragen                                                                                        |
 | GET https://localhost:5001/api/game/{id}                | GetPlayerGame             | GameController           | Informatie van je spel                                                                                        |
