@@ -42,11 +42,14 @@ Hieronder vind je een overzicht van de methodes die worden uitgevoerd:
 | POST https://localhost:5001/api/authentication/register | Register                  | AuthenticationController | Nieuwe gebruiker registreren                                                                                   |
 | POST https://localhost:5001/api/authentication/token    | CreateToken               | AuthenticationController | Een bearer token vragen                                                                                        |
 | GET https://localhost:5001/api/game/{id}                | GetPlayerGame             | GameController           | Informatie van je spel                                                                                        |
-| GET https://localhost:5001/api/game{id}/board          | GetBoard                  | GameController           | Informatie ophalen van het spelbord                                                                                   |
-| POST https://localhost:5001/api/games/{id}/position-piece | PositionPiece            | GameController           | Een speelstuk positioneren in setup fase van het spel                                                            |
-| POST https://localhost:5001/api/games/{id}/ready        | SetPlayerReady               | GameController          | Markeert speler als 'ready'. Moet gebeuren nadat elke speler alle speelstukken heeft geplaatst zodat spel kan starten.       |
-| POST https://localhost:5001/api/games{id}/move-piece    | MovePiece                  | GameController          | Verplaatst speelstuk wanneer spel gestart is.                                                                          |
-| GET https://localhost:5001/api/games{id}/last-move    | GetLastMove                  | GameController          | Informatie van laatste zet.                                                              |
+| GET https://localhost:5001/api/game/{id}/board          | GetBoard                  | GameController           | Informatie ophalen van het spelbord                                                                                   |
+| POST https://localhost:5001/api/game/{id}/position-piece | PositionPiece            | GameController           | Een speelstuk positioneren in setup fase van het spel                                                            |
+| POST https://localhost:5001/api/game/{id}/ready        | SetPlayerReady               | GameController          | Markeert speler als 'ready'. Moet gebeuren nadat elke speler alle speelstukken heeft geplaatst zodat spel kan starten.       |
+| POST https://localhost:5001/api/game/{id}/move-piece    | MovePiece                  | GameController          | Verplaatst speelstuk wanneer spel gestart is.                                                                          |
+| GET https://localhost:5001/api/game/{id}/last-move    | GetPlayerGame                  | GameController          | Informatie van laatste zet.        |                                                     
+| GET https://localhost:5001/api/game/{id}/pieces/{pieceId}/possible-targets    | GetPossibleTargets                  | GameController          | Alle mogelijke coördinaten waarnaar een speelstuk kan verplaatst worden.        | 
+| POST https://localhost:5001/api/game/{id}/upload-army-positions    | UploadArmyPositions                  | GameController          | Upload een bestand dat legerposities bevat voor het spel van de ingelogde gebruiker. |        
+
 | GET https://localhost:5001/api/home/ping                | Ping                      | HomeController           | Endpoint om te controleren of de applicatie nog draait                                                         |
 
 
