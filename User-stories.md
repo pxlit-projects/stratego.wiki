@@ -1,148 +1,435 @@
 # User stories
 
-| Story  ID            | 1                                                            |
+## User story overzicht
+
+| Story ID | Naam |
+|:---------|:-----|
+|[Story 1](#story1) | Als gebruiker kan ik mij registreren. |
+|[Story 2](#story2) | Als geregistreerde gebruiker kan ik inloggen. |
+|[Story 3](#story3) | Als ingelogde gebruiker kan ik wachten op tegenstanders. |
+|[Story 4](#story4) | Als ingelogde gebruiker in de wachtruimte kan ik informatie opvragen over mijn status in de wachtruimte.  |
+|[Story 5](#story5) | Als ingelogde gebruiker in de wachtruimte wordt ik gekoppeld aan een tegenstander. |
+|[Story 6](#story6) | Als ingelogde gebruiker in de wachtruimte kan ik beslissen om de wachtruimte te verlaten. |
+|[Story 7](#story7) | Als speler zie ik een leeg spelbord. |
+|[Story 8](#story8) | Als speler krijg ik informatie over het spel. |
+|[Story 9](#story9) | Als speler kan ik mijn speelstukken op het spelbord plaatsen. |
+|[Story 10](#story10) | Als speler kan ik aangeven dat ik klaar ben met het plaatsen van mijn speelstukken op het spelbord. |
+|[Story 11](#story11) | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst. |
+|[Story 12](#story12) | Als speler verplaats ik een speelstuk als het mijn beurt is. |
+|[Story 13](#story13) | Als speler kan ik een speelstuk van mijn tegenstander aanvallen. |
+|[Story 14](#story14) | Als speler krijg ik informatie over een aanval. |
+|[Story 15](#story15) | Als speler kan ik het spel winnen door de vlag van mijn tegenstander te veroveren. |
+
+
+## User story details
+
+### <a name="story1">User story 1</a>
+
+#### Beschrijving
+
+| Story ID | 1                                                            |
 | :------------------- | :----------------------------------------------------------- |
-| Naam                 | Als gebruiker kan ik mij registreren zodat ik toegang krijg met mijn credentials (username en paswoord) tot de spelomgeving waarin ik een spel kan opstarten en spelen. |
+| Naam                 | Als gebruiker kan ik mij registreren zodat ik toegang krijg met mijn credentials (username en paswoord) tot de spelomgeving. |
 | Screen               | Registration  screen                                         |
 | Type                 | Frontend (backend is reeds volledig)                         |
 | Script               | Als gebruiker die zich wenst te registreren vul ik de volgende informatie in:<br />-    E-mailadres  <br/>-    Username <br/>-    Wachtwoord  <br />-    Wachtwoord verificatie<br />Wanneer de gebruiker klikt op de "Registreer"-knop wordt gecontroleerd of alle velden ingevuld zijn. Daarna wordt gecontroleerd of beide ingevulde wachtwoorden identiek zijn en voldoen aan volgende regels:<br />Controleer vooraleer je het wachtwoord doorstuurt naar de backend dat het wachtwoord min. uit 6 karakters bestaat.<br />De ingevulde gegevens worden vervolgens verstuurd naar de backend. Indien de registratie succesvol is verlopen, wordt het login-scherm getoond zodat de gebruiker kan inloggen. Indien er een fout is opgetreden wordt de foutboodschap getoond. |
 | Deadline             | week 3                                                       |
 | Acceptance  criteria | - Er wordt een foutboodschap getoond indien er gegevens ontbreken.<br />- Er wordt een foutboodschap getoond indien beide paswoorden niet overeenkomen.<br />- Er wordt een foutboodschap getoond indien het wachtwoord te kort is.<br />- Er wordt een foutboodschap getoond indien er een fout is opgetreden in de backend bij het registeren van de gebruiker.<br />- Het login-scherm wordt getoond indien de registratie van de gebruiker correct is verlopen. Het e-mailadres van de geregistreerde gebruiker is reeds ingevuld zodat hij enkel zijn wachtwoord moet invullen. |
+| Frontend pagina's    | register.html<br/>js/register.js                         |
 | Backend URL          | http://{host}:{port}/api/Authentication/register             |
 
 
+### <a name="story2">User story 2</a>
+
+#### Beschrijving
+
 | Story  ID           | 2                                                            |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als geregistreerde speler kan ik inloggen zodat ik een spel kan starten en spelen. |
-| Screen              | Login  screen                                                |
+| Naam                | Als geregistreerde gebruiker kan ik inloggen in de spelomgeving. |
+| Screen              | Login screen                                                |
 | Type                | Frontend (Backend is reeds volledig)                         |
-| Script              | Als geregistreerde speler kan ik op de login pagina mijn e-mailadres en wachtwoord invullen. Wanneer ik op de "Inloggen"-knop druk worden mijn inloggegevens gecontroleerd door de backend. Indien de inloggegevens correct zijn wordt de lobby pagina getoond. |
+| Script              | Als geregistreerde gebruiker kan ik op de login pagina mijn e-mailadres en wachtwoord invullen. Wanneer ik op de "Inloggen"-knop druk worden mijn inloggegevens gecontroleerd door de backend. Indien de inloggegevens correct zijn wordt ik doorgestuurd naar de lobby pagina. |
 | Deadline            | Week 3                                                       |
-| Acceptatie criteria | - Er wordt een foutmelding getoond indien er gegevens niet zijn ingevuld.<br />- Er wordt een foutmelding getoond indien de inloggevens niet correct zijn.<br />- De lobby pagina wordt getoond indien de speler correct is ingelogd. |
+| Acceptatie criteria | - Er wordt een foutmelding getoond indien er gegevens niet zijn ingevuld.<br />- Er wordt een foutmelding getoond indien de inloggegevens niet correct zijn.<br />- De lobby pagina wordt getoond indien de gebruiker correct is ingelogd. |
+| Frontend pagina's   | index.html<br/>js/login.js                         |
 | Backend URL         | http://{host}:{port}/api/Authentication/token                |
 
 
-| Story  ID           | 3                                                            |
+### <a name="story3">User story 3</a>
+
+#### Beschrijving
+
+| Story ID | 3                                                            |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als ingelogde speler kan ik op de lobby pagina een nieuw spel starten. |
+| Naam                | Als ingelogde gebruiker kan ik mij toevoegen aan de wachtruimte (Waiting Pool). |
 | Screen              | Lobby pagina                                                 |
 | Type                | Frontend en backend                                          |
-| Script              | Als ingelogde speler kan ik op de lobby pagina op een knop drukken waarmee een nieuw spel wordt gestart. De configuratie van het default spel wordt naar de backend verstuurd en het response van de backend bevat o.a. een unieke identificatie voor het aangemaakte spel. |
-| Deadline            | Week 4                                                       |
-| Acceptatie criteria | - De spel pagina wordt getoond als de creatie van het spel is gelukt en de frontend de unieke identificatie (id) van het spel heeft ontvangen. |
-| Backend URL         | http://{host}:{port}/api/games                               |
-| **Out of scope**    | **Het automatisch plaatsen van de schepen van de computerspeler is niet inbegrepen in deze user story.** Dit wordt afgedekt in user story 5. |
+| Script              | Als ingelogde gebruiker kan ik op de lobby pagina op een knop drukken waardoor ik aan de wachtruimte (Waiting Pool) wordt toegevoegd. De gebruiker hoeft geen instellingen aan te passen. De default GameSettings zijn een quick game waarbij de gebruiker automatisch gekoppeld wordt aan een tegenstander. Op het scherm verschijnt een melding dat er een tegenstander wordt gezocht. |
+| Deadline            | Week 5                                                     |
+| Acceptatie criteria | - Op de lobby pagina krijg ik de mogelijkheid om mij toe te voegen aan de wachtruimte.<br/>- Wanneer ik ben toegevoegd aan de wachtruimte is dit duidelijk zichtbaar en krijg ik een boodschap dat er een tegenstander voor mij wordt gezocht. |
+| Backend URL         | http://{host}:{port}/api/WaitingPool/join                    |
+| Frontend pagina's   | lobby.html<br/>js/lobby.js                                   |
 
+#### Backend testen
+
+- GameCandidateFactoryTests
+  - [ ] CreateNewForUser_ShouldCreateCandidateForUser
+- GameCandidateTest
+  - [ ] Constructor_ShouldInitializeProperly
+- WaitingPoolTests
+  - [ ] Join_ShouldCreateACandidateAndAddItUsingTheGameCandidateRepository
+
+### <a name="story4">User story 4</a>
+
+#### Beschrijving
 
 | Story  ID           | 4                                                            |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als menselijke speler kan ik mijn schepen in het spelbord plaatsen.     |
-| Screen              | Spel pagina                                                 |
-| Type                | Frontend + Backend                                           |
-| Script              | Een 10x10 spelbord wordt getoond waar de speler zijn schepen kan plaatsen. Volgende schepen moeten op het scherm geplaatst worden:<br />- carrier (5 cellen)<br />- battleship (4 cellen)<br />- destroyer (3 cellen)<br />- submarine (3 cellen)<br />- patrolboat (2 cellen)<br />Ieder schip kan maar 1 keer op het spelbord geplaatst worden. Schepen kunnen wel nog verplaatst worden. Schepen mogen nooit overlappen. Schepen mogen elkaar wel raken. |
-| Deadline            | Week 4                                                       |
-| Acceptatie criteria | - Wanneer een schip met 1 of meerdere cellen overlapt met een ander reeds geplaatst schip, zal er door de backend een foutboodschap gegeven worden en wordt het schip niet op de gevraagde positie geplaatst.<br />- Foutboodschappen van de backend bij het plaatsen van een schip worden getoond aan de gebruiker.<br />- Wanneer een schip op een geldige positie geplaatst is, is het zichtbaar waar het schip werd geplaatst. Het schip kan vervolgens wel verplaatst worden naar een andere geldige positie.  |
-| Backend URL         | http://{host}:{port}/api/games/{id}/positionship (om het schip proberen te plaatsen) <br/>  http://{host}:{port}/api/games/{id} (geeft info terug die gebruikt kan worden om de schepen in het grid te tekenen)         |
-
- 
-| Story  ID           | 5                                                            |
-| :------------------ | :----------------------------------------------------------- |
-| Naam                | Als menselijke speler kan ik het spel effectief beginnen spelen zodra alle schepen van beide spelers op een geldige positie staan. |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                           |
-| Script              | Bij het aanmaken van een spel worden de schepen van de computerspeler automatisch op willekeurige posities in het grid van de computerspeler geplaatst. Hierbij gelden dezelfde regels / beperkingen als bij het plaatsen van schepen door een menselijke speler. Vervolgens plaatst de menselijke speler zijn schepen. Zodra alle schepen door de menselijke speler op een geldige positie zijn geplaatst, kan de speler beslissen om het spel effectief te starten. |
+| Naam                | Als gebruiker in de wachtruimte kan ik informatie opvragen over mijn status in de wachtruimte. |
+| Screen              | Lobby pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als ingelogde gebruiker kan ik informatie over mijn status in de wachtruimte opvragen. Zodra er één of meerdere tegenstanders beschikbaar zijn in de wachtruimte wordt er een nieuw spel aangemaakt voor mij en een willekeurige tegenstander (zie story 5). De unieke id van het nieuw aangemaakt spel wordt zichtbaar in de statusinformatie van mijn kandidatuur in de wachtruimte. |
 | Deadline            | Week 5                                                       |
-| Acceptatie criteria | - De knop om het spel te starten is enkel beschikbaar zodra alle schepen van beide spelers op een geldige positie staan.<br />- Zolang het spel niet gestart is, kunnen er geen schoten gelost worden. Als het spel gestart is kan de menselijke speler als eerste een schot lossen. |
-| Backend URL         | http://{host}:{port}/api/games/{id}/start                    |
+| Acceptatie criteria | - Zolang er geen tegenstander voor mij wordt gevonden, krijg ik een boodschap te zien dat er gewacht wordt op een tegenstander. |
+| Backend URL         | http://{host}:{port}/api/WaitingPool/candidates/me           |
+#### Backend testen
+- WaitingPoolTests
+  - [ ] GetCandidate_ShouldUseTheGameCandidateRepository
 
+### <a name="story5">User story 5</a>
 
-| Story  ID           | 6                                                            |
+#### Beschrijving
+
+| Story  ID           | 5                                                         |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als menselijke speler kan ik, zodra het spel gestart is, een schot aflossen om zo proberen de schepen van mijn tegenstander tot zinken te brengen. |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                           |
-| Script              | De speler selecteert een positie op het spelbord waar hij het schot wil lossen. De coördinaten van het schot worden naar de backend verstuurd, die vervolgens antwoord of het raak was of niet. Indien het schot ervoor zorgt dat het volledige schip geraakt is zal dit ook in het antwoord van de backend staan. |
+| Naam                | Als ingelogde gebruiker in de wachtruimte wordt ik gekoppeld aan een tegenstander. |
+| Screen              | Lobby pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als gebruiker in de wachtruimte (GameCandidate) wordt ik gekoppeld aan een tegenstander zodra er een mogelijke tegenstander in de wachtruimte (WaitingPool) terecht komt. Op het ogenblik dat er een tegenstander voor mij wordt gevonden wordt er een nieuw spel (Game) aangemaakt. Het gegenereerde gameId wordt beschikbaar in mijn statusinformatie van mijn kandidatuur in de wachtruimte. Zodra het gameId gekend is wordt ik automatisch doorgestuurd naar de pagina game.html. Het nieuw aangemaakt spel bevat informatie over het spelbord (Board), beide spelers (HumanPlayer) en de legers van beide spelers (Army). In deze user story voorzie je enkel de quick game versie. In deze quick game versie bestaat een leger uit 10 speelstukken: 1 vlag, 2 bommen, 1 spion, 2 verkenners, 2 mineurs, 1 generaal en 1 maarschalk.  |
 | Deadline            | Week 5                                                       |
-| Acceptatie criteria | - De speler kan een coördinaat selecteren en een schot lossen.<br />- De speler ziet duidelijk of zijn schot raak is of niet.<br />-De speler kan, tijdens het spel, steeds zien op welke cellen van de tegenstander hij al geschoten heeft. <br />- De speler ziet, tijdens het spel, steeds hoeveel schoten hij reeds heeft afgeschoten. <br />- De speler ziet duidelijk wanneer hij een volledig schip tot zinken heeft gebracht.<br />- De speler ziet, tijdens het spel, steeds welke en hoeveel schepen reeds tot zinken zijn gebracht bij de tegenstander. <br />- Als de backend aangeeft dat het schot niet mogelijk is (het is, bijvoorbeeld, je beurt nog niet), dan wordt de foutboodschap getoond. |
-| Backend URL         | http://{host}:{port}/api/games/{id}/shoot en http://{host}:{port}/api/games/{id}    |
+| Acceptatie criteria | - Zolang ik in de wachtruimte zit en er geen tegenstander voor mij wordt gevonden, krijg ik een boodschap te zien dat er gewacht wordt op een tegenstander.<br />- Zodra er een tegenstander is gevonden, wordt een nieuw spel aangemaakt en wordt de gameId van het nieuw aangemaakte spel doorgegeven via de statusinformatie van de kandidatuur van de wachtruimte.<br/>- Zodra het gameId bekend wordt, wordt ik automatisch doorverwezen naar de pagina game.html.<br/>- Alle relevante informatie van het nieuw aangemaakte spel kan opgevraagd worden. Zorg dat je endpoint correct werkt. Je moet nog geen informatie op de game.html pagina tonen. |
+| Backend URL         | http://{host}:{port}/api/Game/{gameId}           |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
 
-| Story  ID           | 7                                                            |
+#### Backend testen
+
+- PiecesTests
+  - [ ] Constructor_ShouldInitializePieceCorrectly
+- GameCandidateTests<br/>
+  - [ ] CanChallenge_ChallengerAlreadyInGame_ShouldReturnFailure<br/>
+  - [ ] CanChallenge_ChallengedCandidateAlreadyInGame_ShouldReturnFailure<br/>
+  - [ ] CanChallenge_ChallengeYourself_ShouldReturnFailure
+  - [ ] CanChallenge_DifferentGameModes_ShouldReturnFailure
+  - [ ] CanChallenge_AllValidationsPass_ShouldReturnSuccess
+  - [ ] Challenge_ShouldUseCanChallengeMethod
+  - [ ] Challenge_ShouldSetTheProposedOpponentAndReturnSuccess
+  - [ ] Challenge_InvalidChallenge_ShouldReturnFailure
+  - [ ] AcceptChallenge_AlreadyInGame_ShouldReturnFailure
+  - [ ] AcceptChallenge_ChallengeWasForOtherCandidate_ShouldReturnFailure
+  - [ ] AcceptChallenge_ValidChallenge_ShouldSetProposedOpponentAndReturnSuccess
+- GameFactoryTests
+  - [ ] CreateNewForUsers_ShouldCreateGameWith2HumanPlayers
+- GameTests
+  - [ ] Constructor_ShouldInitializeProperly
+ - ArmyTests
+   - [ ] Constructor_QuickGame_ShouldCreateArmyOf10Pieces
+ - BoardCoordinatesTests
+   - [ ] Constructors_ShouldInitializeProperly
+   - [ ] IsOutOfBounds_ShouldReturnTrueWhenCoordinateIsNotWithinBoard
+ - HumanPlayerTests
+   - [ ] Constructor_ShouldInitializeProperly
+ - BoardTests
+   - [ ] Constructor_QuickGameBoard_ShouldInitializeAn8x8Board
+   - [ ] Constructor_QuickGameBoard_ShouldHave3RowsOfHomeTerritoryForBothPlayers
+   - [ ] Constructor_QuickGameBoard_ShouldHave2ObstaclesOf1by2
+- InMemoryGameCandidateRepositoryTests<br/>
+   - [ ] FindCandidatesThatCanBeChallengedBy_RepoContainsCandidatesThatCanBeChallenged_ShouldReturnThem
+- BasicGameCandidateMatcherTests
+   - [ ] SelectOpponentToChallenge_OneOrMoreCandidates_ShouldReturnTheFirst
+   - [ ] SelectOpponentToChallenge_NoCandidates_ShouldReturnNull
+- WaitingPoolTests<br/>
+   - [ ] Join_WithAutoMatchingAndOtherCandidateWaiting_ShouldChallengeTheOtherCandidateAndCreateANewGame
+   - [ ] Join_WithAutoMatchingAndNoOtherMatchingCandidatesWaiting_ShouldNotChallengeAnotherCandidate
+- InMemoryGameCandidateRepositoryTests<br/>
+   - [ ] FindCandidatesThatCanBeChallengedBy_RepoContainsNoCandidatesThatCanBeChallenged_ShouldReturnEmptyList
+
+### <a name="story6">User story 6</a>
+
+#### Beschrijving
+
+| Story ID           | 6                                                           |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als menselijke speler zie ik het resultaat van het automatisch schot van de computerspeler. |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                           |
-| Script              | Nadat de menselijke speler geschoten heeft, zal de computerspeler automatisch terug schieten op een willekeurige vrije cel van het grid van de menselijke speler.  |
+| Naam                | Als ingelogde gebruiker in de wachtruimte, kan ik beslissen om de wachtruimte te verlaten. |
+| Screen              | Lobby pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als ingelogde speler die wacht op een tegenstander in de wachtruimte (WaitingPool) kan ik op de lobby pagina op een knop drukken waardoor ik verwijderd wordt uit de wachtruimte (Waiting Pool). Nadat ik uit de wachtruimte verwijderd ben, heb ik wel terug de mogelijkheid om mij weer toe te voegen aan de wachtruimte. |
+| Deadline            |  Week 7                                                   |
+| Acceptatie criteria | - Enkel wanneer ik ben toegevoegd aan de wachtruimte, heb ik de mogelijkheid om de wachtruimte weer te verlaten.<br/> - Als ik de wachtruimte heb verlaten, heb ik steeds weer de mogelijkheid om mij weer toe te voegen aan de wachtruimte.  |
+| Backend URL         | http://{host}:{port}/api/WaitingPool/leave                    |
+| Frontend pagina's   | lobby.html<br/>js/lobby.js                                    |
+
+#### Backend testen
+- WaitingPoolTests
+  - [ ] Leave_ShouldUseTheGameCandidateRepository                                               
+
+### <a name="story7">User story 7</a>
+
+#### Beschrijving
+
+| Story  ID           | 7                                                          |
+| :------------------ | :----------------------------------------------------------- |
+| Naam                | Als speler die gekoppeld is aan een tegenstander zie ik een leeg spelbord. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als ingelogde speler die gekoppeld is aan een tegenstander zie ik een leeg spelbord met de correcte afmetingen. |
+| Deadline            | Week 5                                                       |
+| Acceptatie criteria | - Zodra ik gekoppeld wordt aan een tegenstander, wordt de spelpagina (game.html) geopend.<br/>
+- De eigenschappen van het spelbord worden opgevraagd aan de backend.<br/>
+- Een leeg spelbord wordt weergegeven op de spelpagina met de correcte afmetingen.<br/>
+- De territoria van het blauwe en het rode leger worden correct weergegeven.<br/>
+- De obstacles in het spelbord zijn duidelijk herkenbaar.  |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/board                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                    |
+
+#### Backend testen
+- GameServiceTests
+  - [ ] GetBoardDto_Should_RetrieveTheGameFromTheRepositoryAndExtractADtoFromIt     
+- BoardDtoFactoryTests
+  - [ ] CreateFromBoard_ConvertsTheSquareMatrixOfTheGridToAJaggedArray
+  - [ ] CreateFromBoard_GeneratesTheCorrectBoardSquareDtos
+
+
+### <a name="story8">User story 8</a>
+
+#### Beschrijving
+
+| Story  ID           | 8                                                          |
+| :------------------ | :----------------------------------------------------------- |
+| Naam                | Als speler krijg ik informatie over het spel. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler krijg ik informatie over het spel zoals welke kleur mijn leger heeft en welke speelstukken ik op mijn spelbord moet plaatsen. |
+| Deadline            | Week 5                                                       |
+| Acceptatie criteria | - Als speler is het duidelijk welke kleur mijn leger heeft.<br/>- Als speler weet ik welke speelstukken ik op mijn spelbord moet plaatsen.<br/> |
+| Backend URL         | http://{host}:{port}/api/Game/{id}                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
+
+#### Backend testen
+- GameServiceTests
+  - [ ] GetPlayerGameDto_Should_RetrieveTheGameFromTheRepositoryAndExtractADtoFromIt
+- PlayerGameDtoFactoryTests
+  - [ ] CreateFromGame_UsesAGameToGetTheInfoFromThePerspectiveOfThePlayer
+- GameTests<br/>
+  - [ ] IsStarted_ShouldBeFalseWhenAPlayerIsNotReady
+  - [ ] IsStarted_ShouldBeTrueWhenBothPlayersAreReady
+  - [ ] IsOver_ShouldBeTrueWhenOneOfTheArmiesIsDefeated
+  - [ ] IsOver_ShouldBeFalseWhenNoArmyIsIsDefeated
+  - [ ] IsPlayersTurn_ShouldAlwaysReturnFalseWhenTheGameIsNotStartedYet
+  - [ ] GetPlayerById_ShouldReturnTheMatchingPlayer
+  - [ ] GetPlayerById_NonExistingId_ShouldThrowApplicationException
+  - [ ] GetOpponent_ShouldReturnTheOtherPlayer
+- ArmyTests
+  - [ ] FindPieces_SomePiecesAreDeath_ShouldOnlyReturnPiecesWithMatchingIsAliveProperty
+
+### <a name="story9">User story 9</a>
+
+#### Beschrijving
+
+| Story  ID           | 9                                                     |
+| :------------------ | :----------------------------------------------------------- |
+| Naam                | Als speler kan ik mijn speelstukken op het spelbord plaatsen. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler kan ik op een gebruiksvriendelijke manier de beschikbare speelstukken op het spelbord plaatsen. Een speler mag zijn speelstukken enkel in het eigen territorium plaatsen. Het lukt niet om een speelstuk te plaatsen op een co&ouml;rdinaat in het territorium van de tegenstander, of op een obstakel, of buiten het territorium. Als je een ongeplaatst speelstuk plaatst op een co&ouml;rdinaat waar reeds een speelstuk staat, wordt het reeds geplaatste speelstuk van het spelbord genomen. Als je een reeds geplaatst speelstuk plaatst op een co&ouml;rdinaat waar reeds eens speelstuk staat, worden de speelstukken van plaats verwisseld. Een geplaatst speelstuk kan ook steeds verplaatst worden naar een lege plaats in het eigen territorium.  |
+| Deadline            | Week 5                                                       |
+| Acceptatie criteria | - Een ongeplaatst speelstuk kan ik plaatsen op een lege plaats in mijn territorium.<br/>- Een reeds geplaatst speelstuk kan ik verplaatsen naar een lege plaats in mijn territorium.<br/>- Een ongeplaatst speelstuk kan ik plaatsen op een reeds ingenomen plaats in mijn territorium. Het oorspronkelijke speelstuk wordt van het spelbord genomen.<br/>- Een geplaatst speelstuk kan ik plaatsen op een reeds ingenomen plaats in mijn territorium, hierdoor worden beide speelstukken gewisseld.<br/>- Een speelstuk kan nooit op de plaats van een obstakel geplaatst worden.<br/>- Een speelstuk kan nooit in het territorium van de tegenstander geplaatst worden. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/position-piece                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
+
+#### Backend testen
+- GameServiceTests
+  - [ ] PositionPiece_Should_RetrieveTheGameFromTheRepositoryAndPositionThePiece
+- GameTests<br/>
+  - [ ] PositionPiece_ShouldReturnFailureWhenGameIsAlreadyStarted
+  - [ ] PositionPiece_ShouldRetrieveThePieceFromTheArmyAndPositionItOnTheBoard
+- ArmyTests<br/>
+  - [ ] GetPieceById_ShouldReturnThePieceWithTheMatchingId
+  - [ ] GetPieceById_ShouldThrowApplicationExceptionWhenThePieceIsNotFound
+- BoardTests<br/>
+  - [ ] PositionPiece_ShouldReturnFailureWhenTargetCoordinateIsOutOfBounds
+  - [ ] PositionPiece_ShouldReturnFailureWhenTargetIsAnObstacle
+  - [ ] PositionPiece_ShouldReturnFailureWhenAPieceIsNotPositionedInHomeTerritory
+  - [ ] PositionPiece_ValidEmptyTargetPosition_ShouldPositionThePiece
+  - [ ] PositionPiece_TargetPositionContainsPiece_ShouldTakeOtherPieceOfTheBoard
+  - [ ] PositionPiece_TargetAndSourcePieceAlreadyOnTheBoard_ShouldSwapThePieces
+- BoardCoordinatesTests<br/>
+  - [ ] IsOutOfBounds_ShouldReturnTrueWhenCoordinateIsNotWithinBoard
+
+
+### <a name="story10">User story 10</a>
+
+#### Beschrijving
+
+| Story  ID           | 10                                                  |
+| :------------------ | :----------------------------------------------------------- |
+| Naam                | Als speler kan ik aangeven dat ik klaar ben met het plaatsen van mijn speelstukken op het spelbord. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler kan ik aangeven (bijv. met een knop) dat al mijn speelstukken op het spelbord zijn geplaatst en dat ik klaar ben om het spel te starten. Wanneer ook de tegenstander heeft aangegeven dat hij klaar is kan het spel beginnen. Zolang mijn tegenstander niet klaar is, krijgt ik een duidelijke boodschap. |
 | Deadline            | Week 7                                                       |
-| Acceptatie criteria | - De speler ziet, tijdens het spel, steeds welke op welke cellen de tegenstander geschoten heeft. <br />- De speler ziet, tijdens het spel, steeds welke en hoeveel schepen de tegenstander reeds tot zinken heeft gebracht bij de speler. <br />- De computer speler schiet enkel op cellen waar nog niet op geschoten is. Van de vrije cellen wordt steeds een willekeurige cel gekozen. |
-| Backend URL         | http://{host}:{port}/api/games/{id}    |
+| Acceptatie criteria | - Indien niet alle speelstukken op het spelbord geplaatst zijn, kan de speler niet aangeven dat hij klaar is.<br/>
+- Wanneer alle speelstukken van een speler op een geldige positie op het spelbord zijn geplaatst, kan de speler aangeven dat hij klaar is en dat het spel gestart kan worden.<br/>
+- Zolang de tegenstander niet klaar is met het plaatsen (of verplaatsen) van zijn speelstukken, kan het spel niet starten en krijg ik een duidelijke boodschap dat er gewacht wordt tot de tegenstander klaar is. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/ready                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                    |
 
-| Story  ID           | 8                                                            |
+#### Backend testen
+- GameServiceTests
+  - [ ] SetPlayerReady_Should_RetrieveTheGameFromTheRepositoryAndMarkThePlayerAsReady
+- GameTests<br/>
+  - [ ] SetPlayerReady_ShouldSetTheIsReadyPropertyOfThePlayer
+- HumanPlayerTests
+  - [ ] IsReady_SetTrue_ArmyNotPositionedYet_ShouldThrowApplicationException
+  - [ ] IsReady_SetTrue_ArmyPositioned_ShouldSucceed
+- ArmyTests<br/>
+  - [ ] IsPositionedOnBoard_AllPiecesOnTheBoard_ShouldReturnTrue
+  - [ ] IsPositionedOnBoard_NotAllPiecesOnTheBoard_ShouldReturnFalse|
+
+### <a name="story11">User story 11</a>
+
+#### Beschrijving
+
+| Story  ID           | 11                                                         |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als speler krijg ik te zien welke speler het spel gewonnen heeft als alle schepen van 1 van de 2 spelers gezonken zijn. |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                           |
-| Script              | Wanneer alle schepen van een speler gezonken zijn dan wordt de winnaar van het spel weergegeven. |
-| Deadline            | Week 7 |
-| Acceptatie criteria | - Wanneer alle schepen van de menselijke speler tot zinken zijn gebracht krijgt de speler een mededeling dat hij verloren is en is het spel afgelopen.<br />- Wanneer de menselijke speler alle schepen van de computerspeler tot zinken heeft gebracht krijgt de speler de melding dat hij het spel heeft gewonnen en is het spel afgelopen. <br />- Er kan niet meer geschoten worden als het spel is afgelopen. |
-| Backend URL         | http://{host}:{port}/api/games/{id}                          |
+| Naam                | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst.|
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst. Ik zie natuurlijk niet welke speelstukken hij waar heeft geplaatst.
+De speler met het rode leger mag steeds beginnen.
+Zodra ik een speelstuk mag verplaatsen krijg ik hierover een duidelijke melding.
+Als mijn tegenstander een speelstuk verplaatst, is dit duidelijk voor mij en krijg ik het resultaat van de verplaatsing te zien. Als speler zie ik steeds de positie van de speelstukken van de tegenstander.   |
+| Deadline            | Week 7                                                       |
+| Acceptatie criteria | - Als speler zie ik steeds de positie van de speelstukken van de tegenstander.<br/>- Als speler weet ik steeds wie aan de beurt is om een speelstuk te verplaatsen. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}                    |
+| Frontend pagina's   | game.html<br/>js/game.js                |
 
+#### Backend testen
 
-# <a name="extraUserStories"></a>User stories - Extra's
+- GameTests
+  - [ ] IsPlayersTurn_ShouldReturnTrueForTheRedPlayerWhenNoMoveHasBeenMadeYet
 
-Deze optionele user stories specifiëren het gewenste gedrag bij het implementeren van extra's in de applicatie.
+### <a name="story12">User story 12</a>
 
-| Story  ID           | 8                                                            |
+#### Beschrijving
+
+| Story  ID           | 12                                                          |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Slimme computer strategie |
-| Screen              | Spel pagina                                                  |
-| Type                | Backend                                           |
-| Script              | Wanneer de computerspeler aan zet is, wordt er niet langer een willekeurige vrije cel geselecteerd om op te schieten. De computerspeler bekijkt eerdere schoten die een schip geraakt hebben en selecteert op basis daarvan een logische zet. Verder is de computerspeler slim genoeg om niet te schieten op vakjes waar geen schip van de tegenstander nog zou passen. Heeft de tegenstander, bijvoorbeeld, enkel nog een _Destroyer_ dan moet het vak waarop geschoten wordt minstens 2 nabije lege vakken hebben. |                                                            |
-| Acceptatie criteria | - De computerspeler selecteert geen willekeurige cel indien er een betere zet mogelijk is.<br />- De computerspeler probeert steeds een eerder geraakt schip tot zinken te brengen.<br />- De computerspeler schiet niet op plaatsen waar een schip niet meer *kan* staan. (door te weinig ruimte) |
+| Naam                | Als speler verplaats ik een speelstuk als het mijn beurt is. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler kan ik mijn beweegbare speelstukken verplaatsen wanneer ik aan de beurt ben.
+De meeste speelstukken kunnen 1 stap horizontaal of verticaal verplaatst worden. De bom en vlag kunnen niet verplaatst worden. De verkenner kan meerdere stappen zetten. Het verplaatsen van een speelstuk is duidelijk zichtbaar op het spelbord. Het aanvallen van speelstukken is voor user story 13, in deze user story implementeren we enkel het verplaatsen van en speelstuk naar een geldige, lege plaats.  |
+| Deadline            | Week 7                                                       |
+| Acceptatie criteria | - Als speler kan ik de bommen (Bomb) en vlag (Flag) niet verplaatsen.<br/>
+- Als speler kan mijn verkenner een grotere aantal stappen zetten, hij kan echter niet over andere speelstukken heen springen.<br/>- Alle speelstukken uitgezonderd van bom, vlag en verkenner kunnen 1 stap horizontaal of verticaal zetten.<br/>- Diagonale verplaatsingen zijn niet toegelaten.<br/>- Als speler kan ik enkel een speelstuk verplaatsen als ik aan de beurt ben.<br/>- Als speler kan ik een speelstuk niet verplaatsen naar een plaats waar reeds een eigen speelstuk staat.    |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
+| Frontend pagina's   | game.html<br/>js/game.js                            |
 
-| Story  ID           | 9                                                        |
-| :------------------ | :----------------------------------------------------------- |
-| Naam                | Meerdere schoten per beurt |
-| Screen              | Spelopties, Spel pagina                                                  |
-| Type                | Frontend + Backend                                           |
-| Script              | De speler kan kiezen om het spel te starten met deze optie. In deze variant kan een speler meerdere schoten per beurt afvuren. Het precieze aantal schoten kan ook variëren, naargelang de optie die gekozen wordt:<br /> - Het aantal niet gezonken schepen van de aanvallende speler<br /> - De grootte van het grootste niet geraakt schip van de aanvallende speler (met een minimum van 2 schoten)<br /> - Een vooraf gedefinieerd aantal schoten |
-| Acceptatie criteria | - De speler kan een spel starten met de optie om elke beurt meerdere schoten tegelijk af te vuren.<br /> - De speler kan kiezen welke regel er gebruikt wordt voor het bepalen van dit aantal.<br /> - De speler kan het betreffende aantal schoten in zijn beurt afvuren.<br /> - De computerspeler kan dit op dezelfde manier.<br /> - Het resultaat van elk schot wordt correct getoond in het spel.<br /> - Het aantal af te vuren schoten wordt correct aangepast tijdens het spel, indien van toepassing. |
+#### Backend testen
 
-| Story  ID           | 10                                                            |
-| :------------------ | :----------------------------------------------------------- |
-| Naam                | Niet moeten melden van een gezonken schip |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                         |
-| Script              | Wanneer een schip zinkt, moet dit niet gemeld worden door de betreffende speler. De aanvallende speler moet dit zelf achterhalen door nog extra torpedo's af te vuren. |                                                            |
-| Acceptatie criteria | - Bij opstart van het spel kan deze optie meegegeven worden.<br /> - Spelers melden hun gezonken schepen niet aan de andere speler |
+- GameServiceTests
+  - [ ] MovePiece_Should_RetrieveTheGameFromTheRepositoryAndMoveThePiece
+- GameTests
+  - [ ] MovePiece_ShouldReturnFailureWhenGameIsNotStartedYet
+  - [ ] MovePiece_ShouldReturnFailureWhenItsNotThePlayersTurn
+  - [ ] MovePiece_ShouldRetrieveThePieceFromTheArmy_MoveItOnTheBoard_AndRememberTheMove
+  - [ ] IsPlayersTurn_ShouldBeTrueIfTheOpponentMadeTheLastMove
+- BoardTests
+  - [ ] MovePiece_ShouldReturnFailureWhenTargetIsAnObstacle
+  - [ ] MovePiece_PieceCannotMoveAnyDistance_ShouldReturnFailureWhenMovingOverMultipleSquares
+  - [ ] MovePiece_PieceCanMoveAnyDistance_ShouldReturnFailureWhenJumpingOverAnObstacle
+  - [ ] MovePiece_PieceCanMoveAnyDistance_ShouldReturnFailureWhenJumpingOverAPiece
+  - [ ] MovePiece_ToEmptySquare_ShouldMoveThePieceToTheTargetPosition
+BoardCoordinatesTests
+  - [ ] GetStraightPathTo_LeftToRight_ShouldReturnCorrectPath
+  - [ ] GetStraightPathTo_RightToLeft_ShouldReturnCorrectPath
+  - [ ] GetStraightPathTo_UpToDown_ShouldReturnCorrectPath
+  - [ ] GetStraightPathTo_DownToUp_ShouldReturnCorrectPath
+  - [ ] GetStraightPathTo_NoStraightPathPossible_ShouldReturnAnEmptyList
+SpecialPieceTests
+  - [ ] BombAndFlagShouldNotBeMoveable
+  - [ ] AScoutCanMoveAnyDistance
 
-| Story  ID           | 11                                                            |
-| :------------------ | :----------------------------------------------------------- |
-| Naam                | Verplaatsen van schepen tijdens het spel |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                         |
-| Script              | Om de zoveel beurten mag een speler 1 van zijn schepen verplaatsen, om het de tegenstander zo wat moeilijker te maken. Het aantal beurten dat je moet wachten is instelbaar en ligt tussen 1 en 10 (1, 10 inclusief). Enkel schepen die niet beschadigd zijn mogen verplaatst worden. |
-| Acceptatie criteria | - Bij opstart van het spel kan deze optie aangezet worden en kan het aantal beurten dat je moet wachten ingegeven worden.<br /> - Om de zoveel beurten krijgt de speler de melding dat er 1 schip verplaatst mag worden.<br /> - Nieuwe plaats van schip kan gekozen worden volgens zelfde plaatsingsregels als tevoren.<br /> - Computerspeler verplaatst ook 1 schip op een geldige manier.<br /> - Het spel gaat pas verder wanneer beide spelers klaar zijn met het verplaatsen. |
+### <a name="story13">User story 13</a>
+#### Beschrijving
 
-| Story  ID           | 12                                                     |
+| Story  ID           | 13                                                         |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Vervormde schepen toestaan |
-| Screen              | Spel pagina                                                  |
-| Type                | Frontend + Backend                                         |
-| Script              | Schepen moet niet meer in een rechte lijn liggen. Elk segment van een schip moet minstens 1 ander segment van dat schip raken. Dit kan horizontaal, verticaal, maar ook diagonaal zijn. |                                                            |
-| Acceptatie criteria | - Optie om deze spelvorm te activeren bij opstart<br /> - Bij plaatsing van schepen wordt deze vorm ondersteund in front- en backend.<br /> |
+| Naam                | Als speler kan ik een speelstuk van mijn tegenstander aanvallen. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Als speler kan ik een speelstuk, met een geldige verplaatsing, verplaatsen naar een plaats waar een speelstuk van de tegenstander staat. Op dat ogenblik valt mijn speelstuk, het speelstuk van de tegenstander aan. Bij een aanval gelden de volgende regels:<br/>- Over het algemeen geldt dat het hoogste stuk wint, en het andere van het bord wordt gehaald. Als beide even hoog zijn, worden beide speelstukken van het spelbord verwijderd.<br/>- Als de spion, die de laagste in rang is van alle stukken, het hoogste stuk aanvalt (de maarschalk), dan wordt de maarschalk wel verslagen. Valt de maarschalk echter de spion aan, dan verdwijnt de spion van het bord.<br/>- Een bom wint van elk speelstuk dat probeert hem aan te vallen, met uitzondering van de mineur.<br/>- De vlag verliest van elke rang en het veroveren ervan is tevens het doel van het spel (zie user story 15).|
+| Deadline            | Week 7                                                      |
+| Acceptatie criteria | - Als mijn speelstuk een speelstuk met een hogere rang aanvalt, verdwijnt mijn speelstuk van het spelbord.<br/>- Als mijn speelstuk een speelstuk met een lagere rang aanvalt, verdwijnt het speelstuk van de tegenstander van het spelbord.<br/>- Als mijn speelstuk een speelstuk met dezelfde rang aanvalt, verdwijnen beide speelstukken van het spelbord.<br/>- Als mijn mineur een bom van de tegenstander aanvalt, verdwijnt de bom van de tegenstander van het spelbord.<br/>- Als mijn spion een maarschalk aanvalt, verdwijnt de aangevallen maarschalk van het spelbord. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
 
-| Story  ID           | 13                                                    |
-| :------------------ | :----------------------------------------------------------- |
-| Naam                | Multiplayer (2 menselijke spelers) |
-| Screen              | Spel pagina, Lobby pagina                                                 |
-| Type                | Frontend + Backend                                         |
-| Script              | Er wordt een optie aan het spel toegevoegd zodat een spel gestart kan worden waarbij 2 menselijke spelers het tegen elkaar opnemen. Ze doen om beurt een zet en er komt geen computerspeler meer aan te pas. |                                                            |
-| Acceptatie criteria | - Optie bij opstarten van een spel voor player vs. player<br /> - Bij opstart van het spel wordt er gewacht tot beide spelers hun schepen geplaatst hebben<br /> - Deelnemende spelers komen om beurt aan zet, waarbij de andere geselecteerde spelregels gerespecteerd worden.<br /> - Op het einde van het spel wordt de winnaar getoond. |
+#### Backend testen
 
-| Story  ID           | 14                                                |
+- GameTests
+  - [ ] MovePiece_ToEmptySquare_ShouldMoveThePieceToTheTargetPosition
+  - [ ] MovePiece_AttackAndWin_ShouldRemoveTheAttackedPieceFromTheBoard
+  - [ ] MovePiece_AttackAndLose_ShouldRemoveTheAttackingPieceFromTheBoard
+  - [ ] MovePiece_AttackWithDraw_ShouldRemoveBothPiecesFromTheBoard
+- PieceTests
+  - [ ] Attack_AgainstPieceWithLowerStrength_ShouldKillTheOtherPiece
+  - [ ] Attack_AgainstPieceWithSameStrength_ShouldKillBothPieces
+  - [ ] Attack_AgainstPieceWithHigherStrength_ShouldKillTheAttackingPiece
+- SpecialPieceTests<br/>
+  - [ ] Attack_ShouldThrowApplicationExceptionWhenTheFlagTriesToAttack
+  - [ ] Attack_ShouldThrowApplicationExceptionWhenABombTriesToAttack
+  - [ ] Attack_MarshalShouldDieWhenAttackedByASpy
+  - [ ] Attack_SpyShouldDieWhenAttackingANonMarshal
+  - [ ] Attack_BombShouldDieWhenAttackedByAMiner
+  - [ ] Attack_MinerShouldDieWhenAttackingANonBombWithHigherStrength
+
+### <a name="story14">User story 14</a>
+#### Beschrijving
+
+| Story  ID           | 14                                                       |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Multiplayer (Groep spelers tegen AI) |
-| Screen              | Spel pagina, Lobby pagina                                                  |
-| Type                | Frontend + Backend                                         |
-| Script              | Er word een optie aan het spel toegevoegd waarbij het mogelijk is om met meerdere (menselijke) spelers tegen een computer speler te spelen.<br /> Een eerste spel start een wachtkamer / lobby waar andere spelers zichzelf aan kunnen toevoegen.<br /> Als het ingestelde aantal spelers aanwezig is in de lobby, dan start de wedstrijd en speelt elke speler tegen een computer speler.<br /> De winnaar is de speler die met het minst aantal schoten de computer kan verslaan. |                                                            |
-| Acceptatie criteria | - Een speler kan een nieuwe lobby maken. Hierbij wordt het aantal plaatsen bepaald en worden de spelopties ingesteld. <br/>- Andere spelers kunnen in een lobby stappen.<br />- Als de lobby vol zit, dan wordt het spel gestart.<br />- Tijdens het spelen worden de namen van de tegenspelers getoond met het aantal torpedo's die ze reeds geschoten hebben.<br />- Zodra een speler gewonnen heeft en alle andere spelers hebben meer torpedo's afgeschoten, wordt de winnaar weergegeven. |
+| Naam                | Als speler krijg ik informatie over een aanval. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Wanneer ik een speelstuk van de tegenstander heb aangevallen krijg ik duidelijke informatie welke 2 speelstukken betrokken zijn in het gevecht. Ook het resultaat van het de aanval is duidelijk voor beide spelers. |
+| Deadline            | Week 7                                                       |
+| Acceptatie criteria | - Als speler zie ik duidelijk welke stuk van de tegenstander ik heb aangevallen.<br/>- Als speler zie ik duidelijk door welk speelstuk van de tegenstander ik wordt aangevallen.<br/>- Als speler zie ik duidelijk wat het resultaat van een aanval is. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
+
+#### Backend testen
+
+- GameServiceTests
+    - [ ] GetLastMove_Should_RetrieveTheGameFromTheRepositoryAndReturnTheLastMove
+
+### <a name="story15">User story 15</a>
+#### Beschrijving
+
+| Story  ID           | 15                                                        |
+| :------------------ | :----------------------------------------------------------- |
+| Naam                | Als speler kan ik het spel winnen door de vlag van mijn tegenstander te veroveren. |
+| Screen              | Game pagina                                                 |
+| Type                | Frontend en backend                                          |
+| Script              | Wanneer ik er in slaag om de vlag van mijn tegenstander te veroveren is het spel afgelopen en win ik het spel. Wanneer de tegenstander echter mijn vlag aanvalt, verlies ik het spel. Ook als al mijn beweegbare speelstukken gevallen zijn, verlies ik het spel.|
+| Deadline            | Week 7                                                      |
+| Acceptatie criteria | - Zodra een vlag wordt aangevallen is het spel afgelopen.<br/>- Zodra een speler geen beweegbare speelstukken meer heeft, is het spel afgelopen.<br/>- Wanneer het spel is afgelopen, is dit duidelijk voor de spelers.<br/>- Als speler zie ik duidelijk of ik het spel heb gewonnen of verloren. |
+| Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
+| Frontend pagina's   | game.html<br/>js/game.js                                                             |
+
+#### Backend testen
+
+- ArmyTests
+  - [ ] IsDefeated_AllMoveablePiecesAreDead_ShouldReturnTrue
+  - [ ] IsDefeated_FlagAndSomeMoveablePiecesAreAlive_ShouldReturnFalse
+  - [ ] IsDefeated_FlagIsDead_ShouldReturnTrue
+  - [ ] IsDefeated_AllMoveablePiecesAreDead_ShouldReturnTrue
