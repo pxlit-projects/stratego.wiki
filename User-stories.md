@@ -183,11 +183,7 @@
 | Type                | Frontend en backend                                          |
 | Script              | Als ingelogde speler die gekoppeld is aan een tegenstander zie ik een leeg spelbord met de correcte afmetingen. |
 | Deadline            | Week 5                                                       |
-| Acceptatie criteria | - Zodra ik gekoppeld wordt aan een tegenstander, wordt de spelpagina (game.html) geopend.<br/>
-- De eigenschappen van het spelbord worden opgevraagd aan de backend.<br/>
-- Een leeg spelbord wordt weergegeven op de spelpagina met de correcte afmetingen.<br/>
-- De territoria van het blauwe en het rode leger worden correct weergegeven.<br/>
-- De obstacles in het spelbord zijn duidelijk herkenbaar.  |
+| Acceptatie criteria | - Zodra ik gekoppeld wordt aan een tegenstander, wordt de spelpagina (game.html) geopend.<br/>- De eigenschappen van het spelbord worden opgevraagd aan de backend.<br/>- Een leeg spelbord wordt weergegeven op de spelpagina met de correcte afmetingen.<br/>- De territoria van het blauwe en het rode leger worden correct weergegeven.<br/>- De obstacles in het spelbord zijn duidelijk herkenbaar.  |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/board                    |
 | Frontend pagina's   | game.html<br/>js/game.js                                    |
 
@@ -277,9 +273,7 @@
 | Type                | Frontend en backend                                          |
 | Script              | Als speler kan ik aangeven (bijv. met een knop) dat al mijn speelstukken op het spelbord zijn geplaatst en dat ik klaar ben om het spel te starten. Wanneer ook de tegenstander heeft aangegeven dat hij klaar is kan het spel beginnen. Zolang mijn tegenstander niet klaar is, krijgt ik een duidelijke boodschap. |
 | Deadline            | Week 7                                                       |
-| Acceptatie criteria | - Indien niet alle speelstukken op het spelbord geplaatst zijn, kan de speler niet aangeven dat hij klaar is.<br/>
-- Wanneer alle speelstukken van een speler op een geldige positie op het spelbord zijn geplaatst, kan de speler aangeven dat hij klaar is en dat het spel gestart kan worden.<br/>
-- Zolang de tegenstander niet klaar is met het plaatsen (of verplaatsen) van zijn speelstukken, kan het spel niet starten en krijg ik een duidelijke boodschap dat er gewacht wordt tot de tegenstander klaar is. |
+| Acceptatie criteria | - Indien niet alle speelstukken op het spelbord geplaatst zijn, kan de speler niet aangeven dat hij klaar is.<br/>- Wanneer alle speelstukken van een speler op een geldige positie op het spelbord zijn geplaatst, kan de speler aangeven dat hij klaar is en dat het spel gestart kan worden.<br/>- Zolang de tegenstander niet klaar is met het plaatsen (of verplaatsen) van zijn speelstukken, kan het spel niet starten en krijg ik een duidelijke boodschap dat er gewacht wordt tot de tegenstander klaar is. |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/ready                    |
 | Frontend pagina's   | game.html<br/>js/game.js                                    |
 
@@ -304,10 +298,7 @@
 | Naam                | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst.|
 | Screen              | Game pagina                                                 |
 | Type                | Frontend en backend                                          |
-| Script              | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst. Ik zie natuurlijk niet welke speelstukken hij waar heeft geplaatst.
-De speler met het rode leger mag steeds beginnen.
-Zodra ik een speelstuk mag verplaatsen krijg ik hierover een duidelijke melding.
-Als mijn tegenstander een speelstuk verplaatst, is dit duidelijk voor mij en krijg ik het resultaat van de verplaatsing te zien. Als speler zie ik steeds de positie van de speelstukken van de tegenstander.   |
+| Script              | Als speler zie ik waar mijn tegenstander zijn speelstukken heeft geplaatst. Ik zie natuurlijk niet welke speelstukken hij waar heeft geplaatst. De speler met het rode leger mag steeds beginnen. Zodra ik een speelstuk mag verplaatsen krijg ik hierover een duidelijke melding. Als mijn tegenstander een speelstuk verplaatst, is dit duidelijk voor mij en krijg ik het resultaat van de verplaatsing te zien. Als speler zie ik steeds de positie van de speelstukken van de tegenstander.   |
 | Deadline            | Week 7                                                       |
 | Acceptatie criteria | - Als speler zie ik steeds de positie van de speelstukken van de tegenstander.<br/>- Als speler weet ik steeds wie aan de beurt is om een speelstuk te verplaatsen. |
 | Backend URL         | http://{host}:{port}/api/Game/{id}                    |
@@ -327,11 +318,9 @@ Als mijn tegenstander een speelstuk verplaatst, is dit duidelijk voor mij en kri
 | Naam                | Als speler verplaats ik een speelstuk als het mijn beurt is. |
 | Screen              | Game pagina                                                 |
 | Type                | Frontend en backend                                          |
-| Script              | Als speler kan ik mijn beweegbare speelstukken verplaatsen wanneer ik aan de beurt ben.
-De meeste speelstukken kunnen 1 stap horizontaal of verticaal verplaatst worden. De bom en vlag kunnen niet verplaatst worden. De verkenner kan meerdere stappen zetten. Het verplaatsen van een speelstuk is duidelijk zichtbaar op het spelbord. Het aanvallen van speelstukken is voor user story 13, in deze user story implementeren we enkel het verplaatsen van en speelstuk naar een geldige, lege plaats.  |
+| Script              | Als speler kan ik mijn beweegbare speelstukken verplaatsen wanneer ik aan de beurt ben. De meeste speelstukken kunnen 1 stap horizontaal of verticaal verplaatst worden. De bom en vlag kunnen niet verplaatst worden. De verkenner kan meerdere stappen zetten. Het verplaatsen van een speelstuk is duidelijk zichtbaar op het spelbord. Het aanvallen van speelstukken is voor user story 13, in deze user story implementeren we enkel het verplaatsen van en speelstuk naar een geldige, lege plaats.  |
 | Deadline            | Week 7                                                       |
-| Acceptatie criteria | - Als speler kan ik de bommen (Bomb) en vlag (Flag) niet verplaatsen.<br/>
-- Als speler kan mijn verkenner een grotere aantal stappen zetten, hij kan echter niet over andere speelstukken heen springen.<br/>- Alle speelstukken uitgezonderd van bom, vlag en verkenner kunnen 1 stap horizontaal of verticaal zetten.<br/>- Diagonale verplaatsingen zijn niet toegelaten.<br/>- Als speler kan ik enkel een speelstuk verplaatsen als ik aan de beurt ben.<br/>- Als speler kan ik een speelstuk niet verplaatsen naar een plaats waar reeds een eigen speelstuk staat.    |
+| Acceptatie criteria | - Als speler kan ik de bommen (Bomb) en vlag (Flag) niet verplaatsen.<br/>- Als speler kan mijn verkenner een grotere aantal stappen zetten, hij kan echter niet over andere speelstukken heen springen.<br/>- Alle speelstukken uitgezonderd van bom, vlag en verkenner kunnen 1 stap horizontaal of verticaal zetten.<br/>- Diagonale verplaatsingen zijn niet toegelaten.<br/>- Als speler kan ik enkel een speelstuk verplaatsen als ik aan de beurt ben.<br/>- Als speler kan ik een speelstuk niet verplaatsen naar een plaats waar reeds een eigen speelstuk staat.    |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
 | Frontend pagina's   | game.html<br/>js/game.js                            |
 
