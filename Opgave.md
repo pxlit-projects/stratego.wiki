@@ -44,20 +44,17 @@ Na afloop van het spel wordt de speler terug gebracht naar het hoofdscherm met d
 
 ## <a name="minimalevereisten"></a>Minimale vereisten
 
-We geven een overzicht van de minimale vereisten voor dit project. Als deze minimale vereisten aanwezig zijn bij de [eindpresentatie](#eindpresentatie) leveren ze 14 punten op voor een team met 4 leden. 3 punten hiervan zijn al te verdienen tijdens de [tussentijdse deadlines](#opvolging).
+We geven een overzicht van de minimale vereisten voor dit project. Als deze minimale vereisten aanwezig zijn bij de [eindpresentatie](#eindpresentatie) leveren ze 15 punten op voor een team met 4 leden. 3 punten hiervan zijn al te verdienen tijdens de [tussentijdse deadlines](#opvolging).
 
 * Registratie van nieuwe gebruiker
 * Inloggen met bestaande gebruiker
-* Starten van nieuw spel met quickplay
-* Plaatsen van leger voor menselijke speler
-* 'Ready' na plaatsen van alle speelstukken
-* Spel start wanneer beide spelers 'Ready' zijn
-* Verplaatsen van speelstukken (om de beurt)
-* Slaan van stukken met juiste uitkomst
+* (Automatisch) een tegenstander vinden in de wachtruimte
+* Starten van nieuw spel (quick game)
+* Plaatsen van leger
+* Spel spelen
 * Einde van het spel: winnaar tonen
-**** TODO check***
 
-**Een meer gedetailleerde omschrijving voor elke requirement vind je in de [user stories](User-stories).**
+**Een meer gedetailleerde omschrijving van de requirements vind je in de [user stories](User-stories).**
 
 ## <a name="extras"></a>Extra's
 
@@ -69,13 +66,11 @@ We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de 
 
 **** TODO***
 
-Overleg telkens even met een vaklector voor je extra, alternatieve spelregels implementeert, zodat het duidelijk is wat de bedoeling is en jullie de juiste aanpassingen doen.
-
 ### Wat met kleinere of grotere teams?
-Als het team niet uit 4 personen bestaat dan is de puntenverdeling als volgt:
-* 2 leden: de minimale vereisten leveren 20 punten op. Er moeten geen extra's geïmplementeerd worden.
-* 3 leden: de minimale vereisten leveren 17 punten op. De 3 overige punten kunnen met extra's verdiend worden.
-* 5 leden: de minimale vereisten leveren 11 punten op. De 9 overige punten kunnen met extra's verdiend worden.
+In uitzonderlijke gevallen kan het voorvallen dat een team niet uit 4 personen bestaat. In dat geval is de puntenverdeling als volgt:
+* 2 leden: de minimale vereisten leveren 17 punten op. De 3 overige punten kunnen met extra's verdiend worden.
+* 3 leden: de minimale vereisten leveren 16 punten op. De 4 overige punten kunnen met extra's verdiend worden.
+* 5 leden: de minimale vereisten leveren 12 punten op. De 8 overige punten kunnen met extra's verdiend worden.
 
 ## Projectverloop
 
@@ -95,7 +90,7 @@ Iedereen is **verplicht aanwezig** op alle begeleide projectsessies, voor de **v
 Bij gewettigde afwezigheid, moet je dit zo snel mogelijk melden aan je teamleden en de docent.
 Wanneer je te vaak afwezig bent (zelfs gewettigd), kan je niet slagen voor het project.
 
-Precieze info kan je vinden in de [studiegids](https://ibamaflexweb.pxl.be/BMFUIDetailxOLOD.aspx?b=1&c=1&a=62374).
+Precieze info kan je vinden in de [studiegids](https://ibamaflexweb.pxl.be/BMFUIDetailxOLOD.aspx?b=1&c=1&a=68733).
 
 ## <a name="opvolging"></a>Opvolging
 
@@ -106,9 +101,7 @@ Jullie kunnen hier telkens al een punt mee verdienen dat in het eindresultaat me
 
 **Deadline 1 - Week 3:** Registratie en login moet werken. (1 punt)
 
-**Deadline 2 - Week 4:** Spel setup (plaatsen van leger). (1 punt)
-
-**Deadline 3 - Week 5:** Stuk bewegen en slaan (zichtbaar in spel) (1 punt)
+**Deadline 2 - Week 5:** Wachtruimte vervoegen, spel (automatisch) starten en het plaatsen van het leger). (2 punten)
 
 **Finale versie - Week 7:** Eindpresentatie. Resultaat afgewerkte applicatie/game.
 
@@ -119,9 +112,9 @@ Na afloop van het project wordt er een eindpresentatie gegeven door het hele tea
 ## Evaluatie
 
 Het team krijgt een groepscijfer op 20 (grootste deel op basis van de 
- eindpresentatie, deels tussentijdse deadlines, deels backend tests). Dat cijfer kan nadien in positieve of negatieve zin bijgestuurd worden door een peer-evaluatie met een maximum verschil van 35%. Bijvoorbeeld 12/20 voor het team, kan individueel  16,2/20 worden of 7,8/20. Daarnaast kunnen de lectoren het cijfer ook bijsturen op basis van vaststellingen, zoals studenten die geen bijdrage leveren, geen *git commits* doen, ...
+ eindpresentatie, deels tussentijdse deadlines, deels backend tests). Dat cijfer kan nadien in positieve of negatieve zin bijgestuurd worden door een peer-evaluatie. Bijvoorbeeld 12/20 voor het team, kan individueel  16/20 worden of 7/20. Daarnaast kunnen de lectoren het cijfer ook bijsturen op basis van vaststellingen, zoals studenten die geen bijdrage leveren, geen *git commits* doen, ...
 
 Zoals eerder aangehaald werd, worden de punten als volgt toegekend:
-* 14/20 te behalen met minimale vereisten
+* 15/20 te behalen met minimale vereisten
   * 3 punten hiervan te verdienen tijdens tussentijdse deadlines
 * Rest van de punten te verdienen met geïmplementeerde [extra's](#extras)
