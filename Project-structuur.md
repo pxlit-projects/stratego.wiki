@@ -99,7 +99,7 @@ Jij moet deze instanties nu nog correct gebruiken. Laat je leiden door de automa
 
 ### WaitingPöol
 
-Sluit aan in een waiting pool om een tegenspeler te vinden. Als de AutoMatchCandidates property van de GameSettings op true staat zal je automatisch gematcht worden met een tegenstander (van het moment dat er een tegenstander beschikbaar is in de waiting pool)
+Sluit aan bij de waiting pool om een tegenspeler te vinden. Als de AutoMatchCandidates property van de GameSettings op true staat zal je automatisch gematcht worden met een tegenstander (van het moment dat er een tegenstander beschikbaar is in de waiting pool)
 
 ### GameSettings
 
