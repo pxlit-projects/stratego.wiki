@@ -183,7 +183,7 @@
 | Type                | Frontend en backend                                          |
 | Script              | Als ingelogde speler die gekoppeld is aan een tegenstander zie ik een leeg spelbord met de correcte afmetingen. |
 | Deadline            | Week 5                                                       |
-| Acceptatie criteria | - Zodra ik gekoppeld wordt aan een tegenstander, wordt de spelpagina (game.html) geopend.<br/>- De eigenschappen van het spelbord worden opgevraagd aan de backend.<br/>- Een leeg spelbord wordt weergegeven op de spelpagina met de correcte afmetingen.<br/>- De territoria van het blauwe en het rode leger worden correct weergegeven.<br/>- De obstacles in het spelbord zijn duidelijk herkenbaar.  |
+| Acceptatie criteria | - Zodra ik gekoppeld wordt aan een tegenstander, wordt de spelpagina (game.html) geopend.<br/>- De eigenschappen van het spelbord worden opgevraagd aan de backend.<br/>- Een leeg spelbord met de correcte afmetingen wordt weergegeven op de spelpagina.<br/>- De territoria van het blauwe en het rode leger worden correct weergegeven.<br/>- De obstacles in het spelbord zijn duidelijk herkenbaar.  |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/board                    |
 | Frontend pagina's   | game.html<br/>js/game.js                                    |
 
