@@ -97,7 +97,7 @@ Daarom wordt een _Game_ eerst omgezet naar een _PlayerGameDto_ object vooraleer 
 De gegeven code zorgt er al voor dat de juiste instanties van de juiste classes doorgegeven worden aan de constructor. 
 Jij moet deze instanties nu nog correct gebruiken. Laat je leiden door de automatische testen...
 
-### WaitingPöol
+### WaitingPool
 
 Sluit aan bij de waiting pool om een tegenspeler te vinden. Als de AutoMatchCandidates property van de GameSettings op true staat zal je automatisch gematcht worden met een tegenstander (van het moment dat er een tegenstander beschikbaar is in de waiting pool)
 
