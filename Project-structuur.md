@@ -183,26 +183,3 @@ In het domain project zijn veel classes aanwezig. Waar moet je nu beginnen?
      * Als er in een class parameter van een interface type wordt doorgegeven in een constructor, dan ga je ook de class die de interface implementeert moeten aanvullen om de feature aan het werken te krijgen. Tip: als je rechts klikt op een interface type en je selecteert _Go to implementation_ dan kom je uit op de class die de interface implementeert.
 
 
-### GridCoordinateArrayExtensions
-
-Om het plaatsen van schepen te vereenvoudigen maak je gebruik van _extensies_ op een array van grid coördinaten (_GridCoordinate[]_).
-Deze extensies moet je zelf nog invullen in de _GridCoordinateArrayExtensions_ class. 
-Om goed te weten wat je in deze class moet doen en hoe je de methoden in deze class kan gebruiken, ga je eens moeten onderzoeken wat **_extension methods_** in C# zijn. 
-Op https://www.tutorialsteacher.com/csharp/csharp-extension-method vind je een vrij heldere uitleg, maar niets houd je tegen om ook andere bronnen te raadplegen.
-
-### Shooting strategies
-
-Als een computerspeler aan zet is, dan moet hij bepalen op welk vak van de tegenstander hij gaat schieten.
-Dit doe je door een class te maken die de interface _IShootingStrategy_ implementeert. 
-Voor de minimale vereisten is dat de class _RandomShootingStrategy_. 
-
-Bij de **_RandomShootingStrategy_** wordt er geschoten op een willekeurig vak van de tegenstander. 
-Er wordt enkel geschoten op vakken waarop nog niet geschoten was. 
-Met het resultaat (ship geraakt of niet?) wordt in deze strategie geen rekening gehouden.
-
-Wil je een slimmere computerspeler bouwen (als extra) dan implementeer je de class **_SmartShootingStrategy_**. 
-Deze strategie onthoudt wanneer er een schip geraakt wordt en gaat proberen dat schip snel te zinken door de volgende keer in de buurt te schieten. 
-De strategie is ook slim genoeg om te weten in welke richting een schip (waarschijnlijk) ligt als er 2 geraakte vakjes naast elkaar liggen. 
-Verder zal deze strategie ook geen vak kiezen waar het kleinst overgebleven schip van de tegenstander niet meer kan passen. Als, bijvoorbeeld, de patrouille boot (2) van de tegenstander al gezonken is, dan moeten er minstens 3 vakjes naast of boven elkaar onaangeraakt zijn. 
-
-In de _GameFactory_ class kan je bepalen welke shooting strategy je meegeeft aan een computerspeler.
