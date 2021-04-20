@@ -180,8 +180,7 @@ Laat je leiden door de automatische testen...
 
 ## Stratego.Infrastructure
 
-In dit project hoef je geen code te wijzigen, maar het is wel aangeraden om de class _InMemoryGameCandidateRepository_ in de _Storage_ folder eens te bestuderen. 
-In de _InMemoryGameCandidateRepository_ kan je zien hoe gedurende de levensduur van de web applicatie de verschillende kandidaten in geheugen worden bijgehouden. 
+In dit project hoef je enkel code te wijzigen in de class _InMemoryGameCandidateRepository_ in de _Storage_ folder. Bestudeer best ook eens de gegeven code in die class. In de _InMemoryGameCandidateRepository_ kan je zien hoe gedurende de levensduur van de web applicatie de verschillende kandidaten in geheugen worden bijgehouden. 
 
 Bestudeer ook zeker eens hoe de _InMemoryGameRepository_ werkt.
 
