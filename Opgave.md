@@ -49,7 +49,7 @@ We geven een overzicht van de minimale vereisten voor dit project. Als deze mini
 * Registratie van nieuwe gebruiker
 * Inloggen met bestaande gebruiker
 * (Automatisch) een tegenstander vinden in de wachtruimte
-* Starten van nieuw spel (quick game)
+* Starten van nieuw spel (de [*quick game* variant](https://stratego.fandom.com/wiki/Stratego_Quick_Game))
 * Plaatsen van leger
 * Spel spelen
 * Einde van het spel: winnaar tonen
