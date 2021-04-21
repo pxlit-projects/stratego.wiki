@@ -392,7 +392,7 @@ SpecialPieceTests
 | Type                | Frontend en backend                                          |
 | Script              | Wanneer ik een speelstuk van de tegenstander heb aangevallen krijg ik duidelijke informatie welke 2 speelstukken betrokken zijn in het gevecht. Ook het resultaat van het de aanval is duidelijk voor beide spelers. |
 | Deadline            | Week 7                                                       |
-| Acceptatie criteria | - Als speler zie ik duidelijk welke stuk van de tegenstander ik heb aangevallen.<br/>- Als speler zie ik duidelijk door welk speelstuk van de tegenstander ik word aangevallen.<br/>- Als speler zie ik duidelijk wat het resultaat van een aanval is. |
+| Acceptatie criteria | - Als speler zie ik duidelijk welk stuk van de tegenstander ik heb aangevallen.<br/>- Als speler zie ik duidelijk door welk speelstuk van de tegenstander ik word aangevallen.<br/>- Als speler zie ik duidelijk wat het resultaat van een aanval is. |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
 | Frontend pagina's   | game.html<br/>js/game.js                                                             |
 
