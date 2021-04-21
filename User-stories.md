@@ -8,7 +8,7 @@
 |[Story 2](#story2) | Als geregistreerde gebruiker kan ik inloggen. |
 |[Story 3](#story3) | Als ingelogde gebruiker kan ik wachten op tegenstanders. |
 |[Story 4](#story4) | Als ingelogde gebruiker in de wachtruimte kan ik informatie opvragen over mijn status in de wachtruimte.  |
-|[Story 5](#story5) | Als ingelogde gebruiker in de wachtruimte wordt ik gekoppeld aan een tegenstander. |
+|[Story 5](#story5) | Als ingelogde gebruiker in de wachtruimte word ik gekoppeld aan een tegenstander. |
 |[Story 6](#story6) | Als ingelogde gebruiker in de wachtruimte kan ik beslissen om de wachtruimte te verlaten. |
 |[Story 7](#story7) | Als speler zie ik een leeg spelbord. |
 |[Story 8](#story8) | Als speler krijg ik informatie over het spel. |
@@ -48,7 +48,7 @@
 | Naam                | Als geregistreerde gebruiker kan ik inloggen in de spelomgeving. |
 | Screen              | Login screen                                                |
 | Type                | Frontend (Backend is reeds volledig)                         |
-| Script              | Als geregistreerde gebruiker kan ik op de login pagina mijn e-mailadres en wachtwoord invullen. Wanneer ik op de "Inloggen"-knop druk worden mijn inloggegevens gecontroleerd door de backend. Indien de inloggegevens correct zijn wordt ik doorgestuurd naar de lobby pagina. |
+| Script              | Als geregistreerde gebruiker kan ik op de login pagina mijn e-mailadres en wachtwoord invullen. Wanneer ik op de "Inloggen"-knop druk worden mijn inloggegevens gecontroleerd door de backend. Indien de inloggegevens correct zijn word ik doorgestuurd naar de lobby pagina. |
 | Deadline            | Week 3                                                       |
 | Acceptatie criteria | - Er wordt een foutmelding getoond indien er gegevens niet zijn ingevuld.<br />- Er wordt een foutmelding getoond indien de inloggegevens niet correct zijn.<br />- De lobby pagina wordt getoond indien de gebruiker correct is ingelogd. |
 | Frontend pagina's   | index.html<br/>js/login.js                         |
@@ -102,12 +102,12 @@
 
 | Story  ID           | 5                                                         |
 | :------------------ | :----------------------------------------------------------- |
-| Naam                | Als ingelogde gebruiker in de wachtruimte wordt ik gekoppeld aan een tegenstander. |
+| Naam                | Als ingelogde gebruiker in de wachtruimte word ik gekoppeld aan een tegenstander. |
 | Screen              | Lobby pagina                                                 |
 | Type                | Frontend en backend                                          |
-| Script              | Als gebruiker in de wachtruimte (GameCandidate) wordt ik gekoppeld aan een tegenstander zodra er een mogelijke tegenstander in de wachtruimte (WaitingPool) terecht komt. Op het ogenblik dat er een tegenstander voor mij wordt gevonden wordt er een nieuw spel (Game) aangemaakt. Het gegenereerde gameId wordt beschikbaar in mijn statusinformatie van mijn kandidatuur in de wachtruimte. Zodra het gameId gekend is wordt ik automatisch doorgestuurd naar de pagina game.html. Het nieuw aangemaakt spel bevat informatie over het spelbord (Board), beide spelers (HumanPlayer) en de legers van beide spelers (Army). In deze user story voorzie je enkel de quick game versie. In deze quick game versie bestaat een leger uit 10 speelstukken: 1 vlag, 2 bommen, 1 spion, 2 verkenners, 2 mineurs, 1 generaal en 1 maarschalk.  |
+| Script              | Als gebruiker in de wachtruimte (GameCandidate) word ik gekoppeld aan een tegenstander zodra er een mogelijke tegenstander in de wachtruimte (WaitingPool) terecht komt. Op het ogenblik dat er een tegenstander voor mij wordt gevonden wordt er een nieuw spel (Game) aangemaakt. Het gegenereerde gameId wordt beschikbaar in mijn statusinformatie van mijn kandidatuur in de wachtruimte. Zodra het gameId gekend is word ik automatisch doorgestuurd naar de pagina game.html. Het nieuw aangemaakt spel bevat informatie over het spelbord (Board), beide spelers (HumanPlayer) en de legers van beide spelers (Army). In deze user story voorzie je enkel de quick game versie. In deze quick game versie bestaat een leger uit 10 speelstukken: 1 vlag, 2 bommen, 1 spion, 2 verkenners, 2 mineurs, 1 generaal en 1 maarschalk.  |
 | Deadline            | Week 5                                                       |
-| Acceptatie criteria | - Zolang ik in de wachtruimte zit en er geen tegenstander voor mij wordt gevonden, krijg ik een boodschap te zien dat er gewacht wordt op een tegenstander.<br />- Zodra er een tegenstander is gevonden, wordt een nieuw spel aangemaakt en wordt de gameId van het nieuw aangemaakte spel doorgegeven via de statusinformatie van de kandidatuur van de wachtruimte.<br/>- Zodra het gameId bekend wordt, wordt ik automatisch doorverwezen naar de pagina game.html.<br/>- Alle relevante informatie van het nieuw aangemaakte spel kan opgevraagd worden. Zorg dat je endpoint correct werkt. Je moet nog geen informatie op de game.html pagina tonen. |
+| Acceptatie criteria | - Zolang ik in de wachtruimte zit en er geen tegenstander voor mij wordt gevonden, krijg ik een boodschap te zien dat er gewacht wordt op een tegenstander.<br />- Zodra er een tegenstander is gevonden, wordt een nieuw spel aangemaakt en wordt de gameId van het nieuw aangemaakte spel doorgegeven via de statusinformatie van de kandidatuur van de wachtruimte.<br/>- Zodra het gameId bekend wordt, word ik automatisch doorverwezen naar de pagina game.html.<br/>- Alle relevante informatie van het nieuw aangemaakte spel kan opgevraagd worden. Zorg dat je endpoint correct werkt. Je moet nog geen informatie op de game.html pagina tonen. |
 | Backend URL         | http://{host}:{port}/api/Game/{gameId}           |
 | Frontend pagina's   | game.html<br/>js/game.js                                                             |
 
@@ -392,7 +392,7 @@ SpecialPieceTests
 | Type                | Frontend en backend                                          |
 | Script              | Wanneer ik een speelstuk van de tegenstander heb aangevallen krijg ik duidelijke informatie welke 2 speelstukken betrokken zijn in het gevecht. Ook het resultaat van het de aanval is duidelijk voor beide spelers. |
 | Deadline            | Week 7                                                       |
-| Acceptatie criteria | - Als speler zie ik duidelijk welke stuk van de tegenstander ik heb aangevallen.<br/>- Als speler zie ik duidelijk door welk speelstuk van de tegenstander ik wordt aangevallen.<br/>- Als speler zie ik duidelijk wat het resultaat van een aanval is. |
+| Acceptatie criteria | - Als speler zie ik duidelijk welke stuk van de tegenstander ik heb aangevallen.<br/>- Als speler zie ik duidelijk door welk speelstuk van de tegenstander ik word aangevallen.<br/>- Als speler zie ik duidelijk wat het resultaat van een aanval is. |
 | Backend URL         | http://{host}:{port}/api/Game/{id}/move-piece                    |
 | Frontend pagina's   | game.html<br/>js/game.js                                                             |
 
