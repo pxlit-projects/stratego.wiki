@@ -190,13 +190,19 @@ Als je voor het eerst wijzigingen van de originele startcode gaat binnen halen, 
          * Push: https://github.com/pxlit-projects/stratego.git   
      * Klik op *Save*
 
-
-#### Bij de eerste en volgende wijzigingen
-
 Als de _upstream_ repository geconfigureerd is, dan kan je de nieuwe commits van de upstream repository binnen halen en mergen als volgt: 
 
 * Open een command prompt en ga naar de folder waarin je lokale clone van de repository staat (Via het menu bovenaan kan je een command prompt openen die onmiddelijk naar de juiste folder wijst: *Git -> Open Repository in -> Command Prompt*).
-    * Type het commando **_git pull upstream main --allow-unrelated-histories_** (bij de eerste wijziging van de lectoren) of het commando **_git pull upstream main_** (bij de volgende wijzigingen van de lectoren). Dit commando haalt de commits van de lectoren binnen en probeert deze te mergen met jouw laatste commit. (Ter info: het commando _git pull origin main_ haalt de commits van de online repository van je team binnen.)
+    * Type het commando **_git pull upstream main --allow-unrelated-histories_**. Dit commando haalt de commits van de lectoren binnen en probeert deze te mergen met jouw laatste commit. Je gaat mogelijks 1 of meerdere merge conflicten krijgen. Los deze op (zie voorgaande secties) en commit de merge.
+    * **Let op: lokale wijzigingen die niet in een commit zitten, gaan bij een *Pull* mogelijks verloren!!!**
+* Sluit de command prompt. In het _Branch History_ venster zie je nu commits (die van de lectoren en eventueel een merge commit) die je kan pushen naar de online repository van je team (_origin_).
+* Na het pushen breng je de andere teamleden op de hoogte zodat zijn een pull van de _origin_ kunnen doen.
+
+
+#### Bij de volgende wijzigingen
+
+* Open een command prompt en ga naar de folder waarin je lokale clone van de repository staat (Via het menu bovenaan kan je een command prompt openen die onmiddelijk naar de juiste folder wijst: *Git -> Open Repository in -> Command Prompt*).
+    * Type het commando **_git pull upstream main_**. Dit commando haalt de commits van de lectoren binnen en probeert deze te mergen met jouw laatste commit. (Ter info: het commando _git pull origin main_ haalt de commits van de online repository van je team binnen.)
     * **Let op: lokale wijzigingen die niet in een commit zitten, gaan bij een *Pull* mogelijks verloren!!!**
 * Sluit de command prompt. In het _Branch History_ venster zie je nu commits (die van de lectoren en eventueel een merge commit) die je kan pushen naar de online repository van je team (_origin_).
 * Na het pushen breng je de andere teamleden op de hoogte zodat zijn een pull van de _origin_ kunnen doen.
