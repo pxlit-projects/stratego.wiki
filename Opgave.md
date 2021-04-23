@@ -28,7 +28,7 @@ Op de pagina over de [frontend](Frontend) kan je nog wat extra tips vinden.
 
 ## Het spel
 
-Een speler kan een account maken en hiermee inloggen. Eens ingelogd, kan de speler een andere speler uitdagen of een _Quick Play_ starten, waarmee hij gematcht wordt met de eerst mogelijk andere speler. Voorzie dus een scherm waarop de speler terecht komt na inloggen. Vanop deze pagina kan het spel gestart worden op één van deze manieren, al dan niet met een aantal opties i.v.m. de regels die toegepast zullen worden tijdens het spel.
+Een speler kan een account maken en hiermee inloggen. Eens ingelogd, kan de speler een andere speler uitdagen of een [*quick game*](https://stratego.fandom.com/wiki/Stratego_Quick_Game) starten, waarmee hij gematcht wordt met de eerst mogelijk andere speler. Voorzie dus een scherm waarop de speler terecht komt na inloggen. Vanop deze pagina kan het spel gestart worden op één van deze manieren, al dan niet met een aantal opties i.v.m. de regels die toegepast zullen worden tijdens het spel.
 
 Bij de start van een spel moet de speler eerst al de pionnen van zijn leger plaatsen. Alle beschikbare speelstukken moeten in het startgebied van de speler gezet worden. De backend doet de nodige checks, maar de frontend kan ook zeker al wat foutieve acties voorkomen. Denk na over een duidelijke, snelle manier om deze _setup_ te kunnen realiseren.
 
