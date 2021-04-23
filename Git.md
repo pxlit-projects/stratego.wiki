@@ -193,9 +193,8 @@ Als je voor het eerst wijzigingen van de originele startcode gaat binnen halen, 
 Als de _upstream_ repository geconfigureerd is, dan kan je de nieuwe commits van de upstream repository binnen halen en mergen als volgt: 
 
 * Open een command prompt en ga naar de folder waarin je lokale clone van de repository staat (Via het menu bovenaan kan je een command prompt openen die onmiddelijk naar de juiste folder wijst: *Git -> Open Repository in -> Command Prompt*).
-    * Type het commando **_git pull upstream main --allow-unrelated-histories_**. Dit commando haalt de commits van de lectoren binnen en probeert deze te mergen met jouw laatste commit. Je gaat mogelijks 1 of meerdere merge conflicten krijgen. Los deze op (zie sectie *Merge conflicten*) en commit de merge.
-    * **Let op: lokale wijzigingen die niet in een commit zitten, gaan bij een *Pull* mogelijks verloren!!!**
-* Sluit de command prompt. In het _Branch History_ venster zie je nu commits (die van de lectoren en eventueel een merge commit) die je kan pushen naar de online repository van je team (_origin_).
+    * Type het commando **_git pull upstream main --allow-unrelated-histories_**. Dit commando haalt de commits van de lectoren binnen en probeert deze te mergen met jouw laatste commit (**Let op: lokale wijzigingen die niet in een commit zitten, gaan bij een *Pull* mogelijks verloren!!!**).
+* Sluit de command prompt. In het _Branch History_ venster zie je nu commits (die van de lectoren en eventueel een merge commit) die je kan pushen naar de online repository van je team (_origin_). Mogelijks is bij de pull de merge niet gelukt door conflicten en zal je niet kunnen pushen. Los dan eerst de conflicten op zoals omschreven in de sectie *Merge conflicten*, commit de merge en probeer dan nog eens te pushen.
 * Na het pushen breng je de andere teamleden op de hoogte zodat zijn een pull van de _origin_ kunnen doen.
 
 #### Bij de volgende wijzigingen
