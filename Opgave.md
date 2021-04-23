@@ -1,7 +1,7 @@
 # Stratego
 In dit project maken jullie een versie van het bekende bordspel **Stratego**. In dit spel is het de bedoeling om jouw team strategisch op te stellen en daarna de vlag van je tegenstander te bemachtigen.
 
-De regels van het spel kan je o.a. op [Wikipedia](https://nl.wikipedia.org/wiki/Stratego) vinden.
+De regels van het spel kan je o.a. op [Wikipedia](https://nl.wikipedia.org/wiki/Stratego){:target="_blank"} vinden.
 
 In eerste instantie maken jullie met het team een versie waarmee je tegen een andere menselijke speler kan spelen.
 Als eventuele extra kunnen jullie er in een latere fase voor zorgen dat het spel ook tegen een computerspeler gespeeld kan worden. Dit is een extra.
