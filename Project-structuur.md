@@ -8,14 +8,14 @@ In de solution vind je 9 projecten die in 2 categorieën opgedeeld kunnen worden
 
 De productie code is opgedeeld in 4 projecten a.k.a. lagen:
 
-* Stratego.Api -> Dit project is de eigenlijke webapplicatie. 
+* **Stratego.Api** -> Dit project is de eigenlijke webapplicatie. 
 In de _Controller_ folder vind je enkele classes die methoden bevatten die uitgevoerd worden als er een http request binnenkomt op een bepaalde url. 
 Om de minimale vereisten te implementeren is het niet nodig om hier 1 letter code te wijzigen. 
 Het gaat wel handig zijn om hier breakpoints te plaatsen om je applicatie te debuggen.
-* Stratego.AppLogic-> Bevat enkele service classes die gebruikt worden door de Controller classes in het Stratego.Api project. 
+* **Stratego.AppLogic**-> Bevat enkele service classes die gebruikt worden door de Controller classes in het Stratego.Api project. 
 Hierin zal je enkele gaten moeten invullen.
-* Stratego.Domain -> Bevat de domain classes. Deze classes proberen de logica van een stratego-spel te capteren. Hier zitten de grootste gaten die je zal moeten opvullen.
-* Stratego.Infrastructure-> Bevat logica die toelaat om data op te slaan in een database of in geheugen. 
+* **Stratego.Domain** -> Bevat de domain classes. Deze classes proberen de logica van een stratego-spel te capteren. Hier zitten de grootste gaten die je zal moeten opvullen.
+* **Stratego.Infrastructure**-> Bevat logica die toelaat om data op te slaan in een database of in geheugen. 
 Voor deze applicatie worden gebruikers (spelers) opgeslagen in een database. 
 De lobby (waiting pool), de kandidaten (de spelers die online zijn en een spel willen spelen) 
 en de lopende games worden in het geheugen bijgehouden. 
