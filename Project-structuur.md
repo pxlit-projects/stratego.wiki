@@ -125,8 +125,8 @@ Jij moet deze instanties nu nog correct gebruiken. Laat je leiden door de automa
 
 De class _GameService_ is de class die door de controller classes in het Api project gebruikt wordt om bewerkingen rond een spel (Game) te doen. 
 De class coordineert de logica rond:
-* het aanmaken van een Game en deze opslaan in het geheugen
-* het ophalen van het spelbord van een _Game_ gezien 
+* het aanmaken van een _Game_ en deze opslaan in het geheugen
+* het ophalen van het spelbord van een _Game_
 * het ophalen van het spel, gezien door de ogen van de speler
 * het positioneren van een speelstuk
 * een speler als 'ready' markeren
