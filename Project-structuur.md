@@ -62,7 +62,7 @@ Je kan hier voor elke request zien welke parameters (json) er verwacht worden en
 
 ![Swagger UI](images/swagger_ui.png)
 
-Wat misschien minder duidelijk is, is welke code er uitgevoerd wordt als er een http request aankomt op een eindpoint van de applicatie.
+Wat misschien minder duidelijk is, is welke code er uitgevoerd wordt als er een http request aankomt op een endpoint van de applicatie.
 Hieronder vind je een overzicht van de methodes die worden uitgevoerd:
 
 | Http request                                             | C# methode      | C# class                 | <div style="width:500px">Omschrijving</div>                                                                                                           |
