@@ -68,9 +68,9 @@ We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de 
 
 ### Wat met kleinere of grotere teams?
 In uitzonderlijke gevallen kan het voorvallen dat een team niet uit 4 personen bestaat. In dat geval is de puntenverdeling als volgt:
-* 2 leden: de minimale vereisten leveren 17 punten op. De 3 overige punten kunnen met extra's verdiend worden.
-* 3 leden: de minimale vereisten leveren 16 punten op. De 4 overige punten kunnen met extra's verdiend worden.
-* 5 leden: de minimale vereisten leveren 12 punten op. De 8 overige punten kunnen met extra's verdiend worden.
+* 2 leden: de minimale vereisten leveren 19 punten op. Het overige punt kan met een extra verdiend worden.
+* 3 leden: de minimale vereisten leveren 17 punten op. De 3 overige punten kunnen met extra's verdiend worden.
+* 5 leden: de minimale vereisten leveren 13 punten op. De 7 overige punten kunnen met extra's verdiend worden.
 
 ## Projectverloop
 
