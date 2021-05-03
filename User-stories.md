@@ -163,7 +163,7 @@
 | Screen              | Lobby pagina                                                 |
 | Type                | Frontend en backend                                          |
 | Script              | Als ingelogde speler die wacht op een tegenstander in de wachtruimte (WaitingPool) kan ik op de lobby pagina op een knop drukken waardoor ik verwijderd wordt uit de wachtruimte (Waiting Pool). Nadat ik uit de wachtruimte verwijderd ben, heb ik wel terug de mogelijkheid om mij weer toe te voegen aan de wachtruimte. |
-| Deadline            |  Week 7                                                   |
+| Deadline            |  Week 5                                                   |
 | Acceptatie criteria | - Enkel wanneer ik ben toegevoegd aan de wachtruimte, heb ik de mogelijkheid om de wachtruimte weer te verlaten.<br/> - Als ik de wachtruimte heb verlaten, heb ik steeds weer de mogelijkheid om mij weer toe te voegen aan de wachtruimte.  |
 | Backend URL         | http://{host}:{port}/api/WaitingPool/leave                    |
 | Frontend pagina's   | lobby.html<br/>js/lobby.js                                    |
