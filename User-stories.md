@@ -365,7 +365,7 @@
 
 #### Backend testen
 
-- GameTests
+- BoardTests
   - [ ] MovePiece_ToEmptySquare_ShouldMoveThePieceToTheTargetPosition
   - [ ] MovePiece_AttackAndWin_ShouldRemoveTheAttackedPieceFromTheBoard
   - [ ] MovePiece_AttackAndLose_ShouldRemoveTheAttackingPieceFromTheBoard
