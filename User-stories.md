@@ -339,13 +339,13 @@
   - [ ] MovePiece_PieceCanMoveAnyDistance_ShouldReturnFailureWhenJumpingOverAnObstacle
   - [ ] MovePiece_PieceCanMoveAnyDistance_ShouldReturnFailureWhenJumpingOverAPiece
   - [ ] MovePiece_ToEmptySquare_ShouldMoveThePieceToTheTargetPosition
-BoardCoordinatesTests
+- BoardCoordinatesTests
   - [ ] GetStraightPathTo_LeftToRight_ShouldReturnCorrectPath
   - [ ] GetStraightPathTo_RightToLeft_ShouldReturnCorrectPath
   - [ ] GetStraightPathTo_UpToDown_ShouldReturnCorrectPath
   - [ ] GetStraightPathTo_DownToUp_ShouldReturnCorrectPath
   - [ ] GetStraightPathTo_NoStraightPathPossible_ShouldReturnAnEmptyList
-SpecialPieceTests
+- SpecialPieceTests
   - [ ] BombAndFlagShouldNotBeMoveable
   - [ ] AScoutCanMoveAnyDistance
 
