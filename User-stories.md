@@ -421,4 +421,3 @@
   - [ ] IsDefeated_AllMoveablePiecesAreDead_ShouldReturnTrue
   - [ ] IsDefeated_FlagAndSomeMoveablePiecesAreAlive_ShouldReturnFalse
   - [ ] IsDefeated_FlagIsDead_ShouldReturnTrue
-  - [ ] IsDefeated_AllMoveablePiecesAreDead_ShouldReturnTrue
