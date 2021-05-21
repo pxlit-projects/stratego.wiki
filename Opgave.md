@@ -69,6 +69,7 @@ We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de 
 * Je favoriete opstellingen bewaren en laden (in file) (2 punten)
      * In de backend zijn hiervoor al 2 "hooks" voorzien in het Api project (POST /api/game/id/upload-army-positions en  POST /api/game/id/download-army-positions) 
 * Een random opstelling genereren (die daarna nog manueel aangepast kan worden) (1 - 2 punten, afhankelijk van de intelligentie van het algoritme) 
+     * In de backend is hiervoor een "hook" voorzien in het Api project (POST /api/game/id/position-all-pieces)
 * Overzicht tonen van de geslagen stukken van de tegenstander en de eigen geslagen stukken (1 punt) 
 * Mogelijke vakken tonen waarnaar een stuk kan schuiven als je er op klikt (door een CSS effect op die vakken) (1 punt)  
      * In de backend is hiervoor een "hook" voorzien in het Api project (GET /api/game/id/pieces/pieceId/possible-targets)
