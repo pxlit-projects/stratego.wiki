@@ -62,22 +62,29 @@ Wanneer de minimale vereisten van hierboven voldaan zijn, kunnen er extra's naar
 
 **Begin pas aan de extra's als alle minimale vereisten klaar zijn.** Je krijgt geen punten voor extra's als de minimale vereisten niet aanwezig zijn.
 
-We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de docenten - een eigen idee als extra te implementeren. De voorgestelde extra's worden in meer detail beschreven op de pagina met **[user stories](User-stories#extraUserStories)**.
+We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de docenten - een eigen idee als extra te implementeren.
 
 * Kiezen tussen Normal game(40 stukken, bord 10x10) en Quick game (2 punten). 
 * Kiezen tussen automatching of kiezen wie van de anderen je in de waiting pool wil uitdagen (2 punten) 
-* Je favoriete opstellingen bewaren en laden (in file) (2 punten) 
+* Je favoriete opstellingen bewaren en laden (in file) (2 punten)
+     * In de backend zijn hiervoor al 2 "hooks" voorzien in het Api project (POST /api/game/id/upload-army-positions en  POST /api/game/id/download-army-positions) 
 * Een random opstelling genereren (die daarna nog manueel aangepast kan worden) (1 - 2 punten, afhankelijk van de intelligentie van het algoritme) 
 * Overzicht tonen van de geslagen stukken van de tegenstander en de eigen geslagen stukken (1 punt) 
 * Mogelijke vakken tonen waarnaar een stuk kan schuiven als je er op klikt (door een CSS effect op die vakken) (1 punt)  
+     * In de backend is hiervoor een "hook" voorzien in het Api project (GET /api/game/id/pieces/pieceId/possible-targets)
 * Informatie tonen van een stuk als je er op klikt (rank, mogelijke bewegingen, extra info (bv. spion kan maarschalk verslaan)) (1 punt) 
 * Beperkte tijd per beurt (aftelklok tonen) (1 punt) 
 * Animatie bij het verschuiven van een stuk (sliden ipv verspringen) (1 punt) 
 * Sound effect / animatie bij een battle / ontploffing (1 punt) 
-* Ranking van spelers bijhouden (database). In de waiting pool wordt er rekening gehouden met de rank van de spelers om te matchen (3 punten) 
+* Ranking van spelers bijhouden (database). In de waiting pool wordt er rekening gehouden met de rank van de spelers om te matchen (3 punten)   
+     * In *GameService.cs* zal je gebruik kunnen maken van de *IUserRepository* die geïnjecteerd wordt in de constructor. De implementatie van *IUserRepository*, namelijk *UserDbRepository* (in het Infrastructure project) verzorgt het ophalen en opslaan van gebruikers. Hier hoef je niets te wijzigen.
 * Vrienden toevoegen / een vriend uitdagen (2 punten) 
+     * In de backend zijn hiervoor een aantal hooks voorzien:
+          * Api: een aantal endpoints waarvan de url begint met */api/friendships/*. De logica zit in *FriendshipsController.cs*. Hier zou je niets moeten wijzigen.
+          * Infrastructure: een implementatie van *IUserRepository*, namelijk *UserDbRepository*. Deze verzorgt het ophalen en opslaan van gebruikers. Hier hoef je niets te wijzigen. 
 * Hosting (2 punten) 
 * Chatfunctie (3 punten) 
+     * Om dit te implementeren in de backend zal je wijzigingen moeten doen aan het Api project. Tip: doe eens wat onderzoek naar *SignalR*. 
 * Slimme AI (zeer uitdagend) (5 punten) 
 
 ### Wat met kleinere of grotere teams?
