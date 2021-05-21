@@ -64,7 +64,21 @@ Wanneer de minimale vereisten van hierboven voldaan zijn, kunnen er extra's naar
 
 We geven enkele ideeën, maar jullie zijn zeker vrij om - in samenspraak met de docenten - een eigen idee als extra te implementeren. De voorgestelde extra's worden in meer detail beschreven op de pagina met **[user stories](User-stories#extraUserStories)**.
 
-**** TODO***
+* Kiezen tussen Normal game(40 stukken, bord 10x10) en Quick game (2 punten). 
+* Kiezen tussen automatching of kiezen wie van de anderen je in de waiting pool wil uitdagen (2 punten) 
+* Je favoriete opstellingen bewaren en laden (in file) (2 punten) 
+* Een random opstelling genereren (die daarna nog manueel aangepast kan worden) (1 - 2 punten, afhankelijk van de intelligentie van het algoritme) 
+* Overzicht tonen van de geslagen stukken van de tegenstander en de eigen geslagen stukken (1 punt) 
+* Mogelijke vakken tonen waarnaar een stuk kan schuiven als je er op klikt (door een CSS effect op die vakken) (1 punt)  
+* Informatie tonen van een stuk als je er op klikt (rank, mogelijke bewegingen, extra info (bv. spion kan maarschalk verslaan)) (1 punt) 
+* Beperkte tijd per beurt (aftelklok tonen) (1 punt) 
+* Animatie bij het verschuiven van een stuk (sliden ipv verspringen) (1 punt) 
+* Sound effect / animatie bij een battle / ontploffing (1 punt) 
+* Ranking van spelers bijhouden (database). In de waiting pool wordt er rekening gehouden met de rank van de spelers om te matchen (3 punten) 
+* Vrienden toevoegen / een vriend uitdagen (2 punten) 
+* Hosting (2 punten) 
+* Chatfunctie (3 punten) 
+* Slimme AI (zeer uitdagend) (5 punten) 
 
 ### Wat met kleinere of grotere teams?
 In uitzonderlijke gevallen kan het voorvallen dat een team niet uit 4 personen bestaat. In dat geval is de puntenverdeling als volgt:
