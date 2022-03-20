@@ -8,7 +8,7 @@ Daarom werken we voor de backend met het GUTS systeem (Growing towards a Unit Te
 
 Om je resultaten door te kunnen sturen moeten alle teamleden geregistreerd zijn bij [guts-web.pxl.be](https://guts-web.pxl.be). 
 
-Daarna moet je jezelf associėren met een team. 
+Daarna moet je jezelf associëren met een team. 
 Meld je aan op [guts-web.pxl.be](https://guts-web.pxl.be) en klik bovenaan in het menu op *Project 1TIN*.
 Zoek het team met jouw teamnummer en sluit je aan bij het team:
 
