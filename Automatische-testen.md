@@ -12,6 +12,7 @@ Daarna moet je jezelf associëren met een team.
 Meld je aan op [guts-web.pxl.be](https://guts-web.pxl.be) en klik bovenaan in het menu op *Project 1TIN*.
 Zoek het team met jouw teamnummer en sluit je aan bij het team:
 
+TODO: update image
 ![Aansluiten bij een team](images/guts_jointeam.png)
 
 ## Automatische testen uitvoeren
@@ -25,7 +26,6 @@ Zoek het team met jouw teamnummer en sluit je aan bij het team:
 5. Klik rechts op de klasse waarvoor je de testen wil uitvoeren en klik op *Run selected tests*
 6. De eerste keer wanneer je testen uitvoert, zal er een browservenster opgengaan waarin je gebruikersnaam en wachtwoord moet invullen (de account waarmee je geregistreerd bent op [guts-web.pxl.be](https://guts-web.pxl.be). Na het aanmelden zullen de resultaten doorgestuurd worden door Visual Studio.
 
-TODO: update image
 ![Aanmelden bij Guts](images/guts_login.png)
 
 De resultaten kan je nu ook raadplegen via [guts-web.pxl.be](https://guts-web.pxl.be).
