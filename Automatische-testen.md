@@ -53,14 +53,14 @@ Vraag raad aan de lectoren als je geen manier kan bedenken om een uitbreiding te
 De automatische testen zijn er vooral om te controleren of je team de basisvereisten heeft geïmplementeerd. 
 Heb je alle testen groen dan weet je dat je geslaagd zal zijn op het backend gedeelte.
 
-Uiterraard zal een groot gedeelte van de punten nog steeds afhangen van de presentatie / demo.
+Uiteraard zal een groot gedeelte van de punten nog steeds afhangen van de presentatie / demo.
 Tijdens de presentatie laat je een werkende frontend zien. 
 Je toont aan dat de basisvereisten er zijn en je laat zien welke extra functionaliteiten je hebt geïmplementeerd.
 
 #### Fraude
 
 Mogelijks zal de verleiding groot zijn om code te "lenen" van andere teams. 
-Zowel het kopiėren als geven van code wordt als **examenfraude** beschouwd en zal in bijna alle gevallen leiden tot een **0 voor dit vak**. 
+Zowel het kopiëren als geven van code wordt als **examenfraude** beschouwd en zal in bijna alle gevallen leiden tot een **0 voor dit vak**. 
 
 Hou in het achterhoofd dat samen met de testresultaten ook je code naar het guts-systeem gestuurd wordt. 
 **Het guts-systeem heeft een ingebakken functionaliteit die plagiaat kan opsporen!**
