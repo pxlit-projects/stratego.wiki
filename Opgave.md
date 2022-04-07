@@ -123,7 +123,7 @@ Jullie kunnen hier telkens al een punt mee verdienen dat in het eindresultaat me
 
 **Deadline 1 - Week 3:** Registratie en login moet werken. (1 punt)
 
-**Deadline 2 - Week 5:** Wachtruimte vervoegen, spel (automatisch) starten en het plaatsen van het leger). (2 punten)
+**Deadline 2 - Week 5:** Wachtruimte joinen, spel (automatisch) starten en het plaatsen van het leger). (2 punten)
 
 **Finale versie - Week 7:** Eindpresentatie. Resultaat afgewerkte applicatie/game.
 
